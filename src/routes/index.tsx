@@ -91,11 +91,12 @@ function Landing() {
           </div>
           <div className="mt-6 flex flex-wrap gap-2">
             {["Continue with Google", "Continue with Apple"].map((p) => (
-              <button key={p} className="glass rounded-full px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <Link key={p} to="/avatar-setup" className="glass rounded-full px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
                 {p}
-              </button>
+              </Link>
             ))}
           </div>
+
         </div>
 
         <div className="relative animate-float">
