@@ -52,7 +52,7 @@ function Dashboard() {
             Humidity is at 78%. Breathable cotton with a loose leg keeps airflow, and a light palette
             reflects the afternoon sun. Finish with the silver watch for a cool-tone accent.
           </p>
-          <Link to="/try-on" className="aurora mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+          <Link to="/try-on" className="cta mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground">
             Try it on <ArrowRight className="size-4" />
           </Link>
         </div>

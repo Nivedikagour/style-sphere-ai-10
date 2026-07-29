@@ -24,7 +24,7 @@ function Outfits() {
         {outfits.map((o) => (
           <article key={o.id} className="glass glass-hover hover:glass-hover-on rounded-3xl p-6">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
-              <span className="aurora rounded-full px-3 py-1 font-medium text-primary-foreground">
+              <span className="cta rounded-full px-3 py-1 font-medium text-primary-foreground">
                 {o.date}
               </span>
               <span className="inline-flex items-center gap-1.5">

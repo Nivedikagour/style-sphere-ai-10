@@ -41,7 +41,7 @@ function Landing() {
 
       <header className="mx-auto flex max-w-7xl items-center justify-between p-5">
         <div className="flex items-center gap-3">
-          <span className="aurora flex size-9 items-center justify-center rounded-2xl">
+          <span className="cta flex size-9 items-center justify-center rounded-2xl">
             <Sparkles className="size-4 text-primary-foreground" />
           </span>
           <span className="font-display text-lg font-semibold tracking-tight">Aurea</span>
@@ -56,7 +56,7 @@ function Landing() {
           </Link>
           <Link
             to="/dashboard"
-            className="aurora rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)]"
+            className="cta rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)]"
           >
             Sign up
           </Link>
@@ -79,7 +79,7 @@ function Landing() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/dashboard"
-              className="aurora group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
+              className="cta group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
             >
               Create your wardrobe
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -121,7 +121,7 @@ function Landing() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <div key={f.title} className="glass glass-hover hover:glass-hover-on rounded-3xl p-6">
-              <span className="aurora mb-4 flex size-11 items-center justify-center rounded-2xl">
+              <span className="cta mb-4 flex size-11 items-center justify-center rounded-2xl">
                 <f.icon className="size-5 text-primary-foreground" />
               </span>
               <h3 className="text-base font-semibold">{f.title}</h3>
@@ -149,7 +149,7 @@ function Landing() {
           </div>
           <Link
             to="/dashboard"
-            className="aurora mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground"
+            className="cta mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground"
           >
             Enter the dashboard <ArrowRight className="size-4" />
           </Link>

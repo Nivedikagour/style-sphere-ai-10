@@ -32,7 +32,7 @@ function Wardrobe() {
             onClick={() => setActive(c)}
             className={`rounded-full px-4 py-2 text-sm transition-all ${
               active === c
-                ? "aurora font-medium text-primary-foreground"
+                ? "cta font-medium text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -46,7 +46,7 @@ function Wardrobe() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         <button className="glass glass-hover hover:glass-hover-on flex min-h-64 flex-col items-center justify-center gap-3 rounded-3xl p-6 text-center">
-          <span className="aurora flex size-12 items-center justify-center rounded-2xl">
+          <span className="cta flex size-12 items-center justify-center rounded-2xl">
             <Upload className="size-5 text-primary-foreground" />
           </span>
           <span className="text-sm font-medium">Upload clothing</span>

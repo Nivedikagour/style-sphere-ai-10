@@ -46,7 +46,7 @@ export function AppShell({
       <div className="mx-auto flex max-w-[110rem] gap-5 p-4 lg:p-6">
         <aside className="glass sticky top-6 hidden h-[calc(100vh-3rem)] w-64 shrink-0 flex-col rounded-3xl p-4 lg:flex">
           <Link to="/" className="mb-6 flex items-center gap-3 px-2 pt-2">
-            <span className="aurora flex size-9 items-center justify-center rounded-2xl">
+            <span className="cta flex size-9 items-center justify-center rounded-2xl">
               <Sparkles className="size-4 text-primary-foreground" />
             </span>
             <span className="font-display text-base font-semibold tracking-tight">Aurea</span>
@@ -73,7 +73,7 @@ export function AppShell({
             <p className="text-xs text-muted-foreground">Style Score</p>
             <p className="font-display text-2xl font-semibold">87<span className="text-muted-foreground text-base">/100</span></p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">
-              <div className="aurora h-full rounded-full" style={{ width: "87%" }} />
+              <div className="cta h-full rounded-full" style={{ width: "87%" }} />
             </div>
           </div>
         </aside>
@@ -94,7 +94,7 @@ export function AppShell({
             <button className="glass flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground">
               <Bell className="size-4" />
             </button>
-            <span className="aurora size-10 rounded-full" />
+            <span className="cta size-10 rounded-full" />
           </header>
 
           <div className="flex flex-col gap-5 xl:flex-row">
