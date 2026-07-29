@@ -40,48 +40,36 @@ export function AppShell({
             </span>
             <span className="font-display text-base font-semibold tracking-tight">Aurea</span>
           </Link>
-          <nav className="flex flex-1 flex-col gap-1 overflow-y-auto">
-            {nav.map((n, i) => (
+          <nav className="flex flex-1 flex-col gap-1">
+            {nav.map((n) => (
               <Link
-                key={`${n.label}-${i}`}
+                key={n.label}
                 to={n.to}
                 activeProps={{ className: "bg-glass border-glass-border text-foreground" }}
-                className="group flex items-center gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-sm text-muted-foreground transition-all hover:bg-glass hover:text-foreground"
+                className="flex items-center gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-sm text-muted-foreground transition-all hover:bg-glass hover:text-foreground"
               >
                 <n.icon className="size-4" />
-                <span className="flex-1">{n.label}</span>
-                {!n.live && (
-                  <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
-                    soon
-                  </span>
-                )}
+                <span>{n.label}</span>
               </Link>
             ))}
           </nav>
-          <div className="glass mt-4 rounded-2xl p-4">
-            <p className="text-xs text-muted-foreground">Style Score</p>
-            <p className="font-display text-2xl font-semibold">87<span className="text-muted-foreground text-base">/100</span></p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary">
-              <div className="cta h-full rounded-full" style={{ width: "87%" }} />
-            </div>
-          </div>
         </aside>
 
-        <div className="min-w-0 flex-1">
-          <header className="glass mb-5 flex flex-wrap items-center gap-3 rounded-3xl px-4 py-3">
+        <div className="min-w-0 flex-1 pb-24 lg:pb-0">
+          <header className="glass mb-5 flex items-center gap-3 rounded-3xl px-4 py-3">
             <div className="min-w-0 flex-1">
               <h1 className="font-display truncate text-lg font-semibold">{title}</h1>
               <p className="truncate text-xs text-muted-foreground">{subtitle}</p>
             </div>
-            <div className="glass flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted-foreground">
+            <div className="glass hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-muted-foreground sm:flex">
               <Search className="size-4" />
               <input
-                className="w-40 bg-transparent outline-none placeholder:text-muted-foreground sm:w-56"
-                placeholder="Ask: my white oversized shirt"
+                className="w-40 bg-transparent outline-none placeholder:text-muted-foreground"
+                placeholder="Search your wardrobe"
               />
             </div>
-            <button className="glass flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground">
-              <Bell className="size-4" />
+            <button className="glass flex size-10 items-center justify-center rounded-full text-muted-foreground sm:hidden">
+              <Search className="size-4" />
             </button>
             <span className="cta size-10 rounded-full" />
           </header>
@@ -92,6 +80,20 @@ export function AppShell({
           </div>
         </div>
       </div>
+
+      <nav className="glass fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl px-2 py-2 lg:hidden">
+        {nav.map((n) => (
+          <Link
+            key={n.label}
+            to={n.to}
+            activeProps={{ className: "text-foreground bg-glass" }}
+            className="flex flex-1 flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[10px] text-muted-foreground"
+          >
+            <n.icon className="size-5" />
+            {n.label}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }
