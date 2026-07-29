@@ -5,29 +5,18 @@ import {
   Sparkles,
   UserRound,
   Layers,
-  Plane,
-  Heart,
-  CalendarDays,
-  ChartPie,
-  Settings,
   Search,
-  Bell,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Aurora } from "./Aurora";
 
 const nav = [
-  { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard, live: true },
-  { label: "Wardrobe", to: "/wardrobe", icon: Shirt, live: true },
-  { label: "Outfits", to: "/outfits", icon: Layers, live: true },
-  { label: "Virtual Try-On", to: "/try-on", icon: UserRound, live: true },
-  { label: "Recommendations", to: "/dashboard", icon: Sparkles, live: false },
-  { label: "Travel Looks", to: "/dashboard", icon: Plane, live: false },
-  { label: "Wishlist", to: "/dashboard", icon: Heart, live: false },
-  { label: "Calendar", to: "/dashboard", icon: CalendarDays, live: false },
-  { label: "Analytics", to: "/dashboard", icon: ChartPie, live: false },
-  { label: "Settings", to: "/dashboard", icon: Settings, live: false },
+  { label: "Home", to: "/dashboard", icon: LayoutDashboard },
+  { label: "Wardrobe", to: "/wardrobe", icon: Shirt },
+  { label: "Outfits", to: "/outfits", icon: Layers },
+  { label: "Try-On", to: "/try-on", icon: UserRound },
 ];
+
 
 export function AppShell({
   title,
