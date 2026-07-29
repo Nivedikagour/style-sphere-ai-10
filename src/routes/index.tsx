@@ -51,15 +51,16 @@ function Landing() {
           <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/dashboard" className="glass rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-primary">
+          <Link to="/avatar-setup" className="glass rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-primary">
             Log in
           </Link>
           <Link
-            to="/dashboard"
+            to="/avatar-setup"
             className="cta rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)]"
           >
             Sign up
           </Link>
+
         </div>
       </header>
 
