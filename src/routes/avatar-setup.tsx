@@ -1,0 +1,278 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  Video,
+  Ruler,
+  ArrowRight,
+  ArrowLeft,
+  Check,
+  ShieldCheck,
+  Upload,
+  Sparkles,
+} from "lucide-react";
+import { Aurora } from "@/components/Aurora";
+
+export const Route = createFileRoute("/avatar-setup")({
+  head: () => ({
+    meta: [
+      { title: "Build Your Avatar — Aurea AI" },
+      {
+        name: "description",
+        content:
+          "Record a quick 360° video or describe your measurements — Aurea builds your 3D avatar either way.",
+      },
+      { property: "og:title", content: "Build Your Avatar — Aurea AI" },
+      {
+        property: "og:description",
+        content: "Choose a 360° video scan or Privacy Mode measurements to generate your 3D model.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: AvatarSetup,
+});
+
+type Mode = null | "video" | "describe";
+
+function AvatarSetup() {
+  const [mode, setMode] = useState<Mode>(null);
+
+  return (
+    <div className="relative min-h-screen">
+      <Aurora />
+      <div className="mx-auto flex max-w-4xl flex-col px-5 py-10">
+        <Link to="/" className="flex items-center gap-3">
+          <span className="cta flex size-9 items-center justify-center rounded-2xl">
+            <Sparkles className="size-4 text-primary-foreground" />
+          </span>
+          <span className="font-display text-lg font-semibold tracking-tight">Aurea</span>
+        </Link>
+
+        {mode === null && <ModeChooser onPick={setMode} />}
+        {mode === "video" && <VideoScan onBack={() => setMode(null)} />}
+        {mode === "describe" && <DescribeBody onBack={() => setMode(null)} />}
+      </div>
+    </div>
+  );
+}
+
+function ModeChooser({ onPick }: { onPick: (m: Mode) => void }) {
+  const options = [
+    {
+      id: "video" as const,
+      icon: Video,
+      title: "Record a video of me",
+      body: "A slow 360° turn, 10–15 seconds. Highest accuracy — we map your real proportions, posture and skin tone.",
+      points: ["Photorealistic avatar", "Exact fit prediction", "Deleted after processing"],
+    },
+    {
+      id: "describe" as const,
+      icon: Ruler,
+      title: "Let me describe myself",
+      body: "Privacy Mode. Enter height, measurements and body shape — we generate a generic-face avatar with your real proportions.",
+      points: ["No camera needed", "Generic face", "Takes 60 seconds"],
+    },
+  ];
+
+  return (
+    <div className="animate-rise mt-12">
+      <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted-foreground">
+        <Check className="size-3.5 text-primary" /> You&apos;re signed in
+      </span>
+      <h1 className="font-display mt-5 text-4xl font-semibold leading-tight sm:text-5xl">
+        How should we build your 3D model?
+      </h1>
+      <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+        Your avatar powers virtual try-on and fit predictions. Pick whichever feels right — you can
+        switch or redo this any time from Settings.
+      </p>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        {options.map((o) => (
+          <button
+            key={o.id}
+            onClick={() => onPick(o.id)}
+            className="glass glass-hover hover:glass-hover-on group rounded-4xl p-6 text-left transition-transform hover:-translate-y-1"
+          >
+            <span className="cta mb-4 flex size-12 items-center justify-center rounded-2xl">
+              <o.icon className="size-5 text-primary-foreground" />
+            </span>
+            <h2 className="font-display text-lg font-semibold">{o.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.body}</p>
+            <ul className="mt-4 space-y-1.5">
+              {o.points.map((p) => (
+                <li key={p} className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Check className="size-3.5 text-primary" /> {p}
+                </li>
+              ))}
+            </ul>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary">
+              Continue <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <Link
+        to="/dashboard"
+        className="mt-6 inline-block text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+      >
+        Skip for now
+      </Link>
+    </div>
+  );
+}
+
+function BackButton({ onBack }: { onBack: () => void }) {
+  return (
+    <button
+      onClick={onBack}
+      className="glass mt-8 inline-flex items-center gap-2 self-start rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+    >
+      <ArrowLeft className="size-4" /> Back to options
+    </button>
+  );
+}
+
+function VideoScan({ onBack }: { onBack: () => void }) {
+  const navigate = useNavigate();
+  const [file, setFile] = useState<string | null>(null);
+
+  return (
+    <div className="animate-rise">
+      <BackButton onBack={onBack} />
+      <div className="glass mt-6 rounded-4xl p-8">
+        <h1 className="font-display text-3xl font-semibold">Record your 360° scan</h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          Stand 2m from the camera in fitted clothing, then turn slowly for a full rotation.
+        </p>
+
+        <label className="glass mt-8 flex cursor-pointer flex-col items-center justify-center rounded-3xl border border-dashed border-glass-border px-6 py-14 text-center transition-transform hover:-translate-y-0.5">
+          <span className="cta mb-4 flex size-12 items-center justify-center rounded-2xl">
+            <Upload className="size-5 text-primary-foreground" />
+          </span>
+          <span className="text-sm font-medium">
+            {file ?? "Upload or record a 10–15s video"}
+          </span>
+          <span className="mt-1 text-xs text-muted-foreground">MP4 or MOV · up to 200MB</span>
+          <input
+            type="file"
+            accept="video/*"
+            className="hidden"
+            onChange={(e) => setFile(e.target.files?.[0]?.name ?? null)}
+          />
+        </label>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {[
+            ["Even lighting", "Avoid backlight and harsh shadows."],
+            ["Fitted clothing", "Loose layers hide your real silhouette."],
+            ["Full body in frame", "Head to feet, phone at chest height."],
+          ].map(([t, b]) => (
+            <div key={t} className="glass rounded-3xl p-4">
+              <p className="text-sm font-medium">{t}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{b}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
+          <ShieldCheck className="size-4 text-primary" />
+          Your video is processed to build the avatar, then permanently deleted.
+        </p>
+
+        <button
+          onClick={() => navigate({ to: "/try-on" })}
+          className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+          disabled={!file}
+        >
+          Generate my avatar <ArrowRight className="size-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const shapes = ["Hourglass", "Rectangle", "Pear", "Inverted triangle", "Oval", "Athletic"];
+const skinTones = ["Fair", "Light", "Medium", "Olive", "Tan", "Deep"];
+
+function DescribeBody({ onBack }: { onBack: () => void }) {
+  const navigate = useNavigate();
+  const [shape, setShape] = useState(shapes[0]);
+  const [tone, setTone] = useState(skinTones[2]);
+
+  const fields = [
+    ["Height", "175 cm"],
+    ["Weight", "68 kg"],
+    ["Chest / Bust", "94 cm"],
+    ["Waist", "78 cm"],
+    ["Hips", "98 cm"],
+    ["Shoe size", "EU 42"],
+  ];
+
+  return (
+    <div className="animate-rise">
+      <BackButton onBack={onBack} />
+      <div className="glass mt-6 rounded-4xl p-8">
+        <h1 className="font-display text-3xl font-semibold">Describe your body</h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          Privacy Mode keeps your face generic. Estimates are fine — you can refine them later.
+        </p>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {fields.map(([label, ph]) => (
+            <label key={label} className="block">
+              <span className="text-xs text-muted-foreground">{label}</span>
+              <input
+                placeholder={ph}
+                className="glass mt-1.5 w-full rounded-2xl px-4 py-3 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+              />
+            </label>
+          ))}
+        </div>
+
+        <p className="mt-8 text-xs text-muted-foreground">Body shape</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {shapes.map((s) => (
+            <button
+              key={s}
+              onClick={() => setShape(s)}
+              className={`rounded-full px-4 py-2 text-sm transition-colors ${
+                shape === s
+                  ? "cta text-primary-foreground"
+                  : "glass text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-6 text-xs text-muted-foreground">Skin tone</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {skinTones.map((s) => (
+            <button
+              key={s}
+              onClick={() => setTone(s)}
+              className={`rounded-full px-4 py-2 text-sm transition-colors ${
+                tone === s
+                  ? "cta text-primary-foreground"
+                  : "glass text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+
+        <button
+          onClick={() => navigate({ to: "/try-on" })}
+          className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
+        >
+          Generate my avatar <ArrowRight className="size-4" />
+        </button>
+      </div>
+    </div>
+  );
+}

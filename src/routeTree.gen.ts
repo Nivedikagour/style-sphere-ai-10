@@ -14,6 +14,7 @@ import { Route as TryOnRouteImport } from './routes/try-on'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as OutfitsRouteImport } from './routes/outfits'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AvatarSetupRouteImport } from './routes/avatar-setup'
 import { Route as IndexRouteImport } from './routes/index'
 
 const WardrobeRoute = WardrobeRouteImport.update({
@@ -41,6 +42,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AvatarSetupRoute = AvatarSetupRouteImport.update({
+  id: '/avatar-setup',
+  path: '/avatar-setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -49,6 +55,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/avatar-setup': typeof AvatarSetupRoute
   '/dashboard': typeof DashboardRoute
   '/outfits': typeof OutfitsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/avatar-setup': typeof AvatarSetupRoute
   '/dashboard': typeof DashboardRoute
   '/outfits': typeof OutfitsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/avatar-setup': typeof AvatarSetupRoute
   '/dashboard': typeof DashboardRoute
   '/outfits': typeof OutfitsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -76,16 +85,25 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/avatar-setup'
     | '/dashboard'
     | '/outfits'
     | '/sitemap.xml'
     | '/try-on'
     | '/wardrobe'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/outfits' | '/sitemap.xml' | '/try-on' | '/wardrobe'
+  to:
+    | '/'
+    | '/avatar-setup'
+    | '/dashboard'
+    | '/outfits'
+    | '/sitemap.xml'
+    | '/try-on'
+    | '/wardrobe'
   id:
     | '__root__'
     | '/'
+    | '/avatar-setup'
     | '/dashboard'
     | '/outfits'
     | '/sitemap.xml'
@@ -95,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AvatarSetupRoute: typeof AvatarSetupRoute
   DashboardRoute: typeof DashboardRoute
   OutfitsRoute: typeof OutfitsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -139,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/avatar-setup': {
+      id: '/avatar-setup'
+      path: '/avatar-setup'
+      fullPath: '/avatar-setup'
+      preLoaderRoute: typeof AvatarSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -151,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AvatarSetupRoute: AvatarSetupRoute,
   DashboardRoute: DashboardRoute,
   OutfitsRoute: OutfitsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
