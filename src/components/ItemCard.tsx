@@ -3,7 +3,7 @@ import type { Item } from "@/data/wardrobe";
 
 export function ItemCard({ item }: { item: Item }) {
   return (
-    <article className="glass glass-hover group relative overflow-hidden rounded-3xl p-3 hover:[&]:glass-hover-on">
+    <article className="glass glass-hover hover:glass-hover-on group relative overflow-hidden rounded-3xl p-3">
       <div className="relative aspect-square overflow-hidden rounded-2xl border border-glass-border">
         <div
           className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
