@@ -186,7 +186,7 @@ function VideoScan({ onBack }: { onBack: () => void }) {
             type="file"
             accept="video/*"
             className="hidden"
-            onChange={(e) => setFile(e.target.files?.[0]?.name ?? null)}
+            onChange={(e) => setVideo(e.target.files?.[0] ?? null)}
           />
         </label>
 
