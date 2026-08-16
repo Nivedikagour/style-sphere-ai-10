@@ -1,0 +1,215 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Sparkles, Mail, Loader2, ArrowLeft } from "lucide-react";
+import { toast } from "sonner";
+import { Aurora } from "@/components/Aurora";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { useAuth } from "@/hooks/useAuth";
+
+export const Route = createFileRoute("/auth")({
+  head: () => ({
+    meta: [
+      { title: "Sign in — Aurea AI Wardrobe" },
+      {
+        name: "description",
+        content: "Create your Aurea account to digitize your wardrobe and build your 3D avatar.",
+      },
+      { property: "og:title", content: "Sign in — Aurea AI Wardrobe" },
+      {
+        property: "og:description",
+        content: "Log in or sign up to access your AI-powered digital closet.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: AuthPage,
+});
+
+type Mode = "login" | "signup" | "forgot";
+
+function AuthPage() {
+  const navigate = useNavigate();
+  const { session, loading } = useAuth();
+  const [mode, setMode] = useState<Mode>("login");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState<"verify" | "reset" | null>(null);
+
+  useEffect(() => {
+    if (!loading && session) navigate({ to: "/dashboard", replace: true });
+  }, [loading, session, navigate]);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!isSupabaseConfigured) {
+      toast.error("Add your Supabase publishable key in src/lib/supabase.ts first.");
+      return;
+    }
+    setBusy(true);
+    try {
+      if (mode === "signup") {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth`,
+            data: { full_name: name },
+          },
+        });
+        if (error) throw error;
+        if (!data.session) {
+          setSent("verify");
+        } else {
+          navigate({ to: "/avatar-setup" });
+        }
+      } else if (mode === "login") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        toast.success("Welcome back");
+        navigate({ to: "/dashboard" });
+      } else {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        setSent("reset");
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (sent) {
+    return (
+      <Shell>
+        <span className="cta mb-5 flex size-12 items-center justify-center rounded-2xl">
+          <Mail className="size-5 text-primary-foreground" />
+        </span>
+        <h1 className="font-display text-2xl font-semibold">Check your inbox</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {sent === "verify"
+            ? `We sent a verification link to ${email}. Confirm it and you'll land straight in your wardrobe.`
+            : `We sent a password reset link to ${email}.`}
+        </p>
+        <button
+          onClick={() => {
+            setSent(null);
+            setMode("login");
+          }}
+          className="glass mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm"
+        >
+          <ArrowLeft className="size-4" /> Back to sign in
+        </button>
+      </Shell>
+    );
+  }
+
+  return (
+    <Shell>
+      <h1 className="font-display text-2xl font-semibold">
+        {mode === "signup" ? "Create your account" : mode === "login" ? "Welcome back" : "Reset password"}
+      </h1>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {mode === "forgot"
+          ? "We'll email you a secure link to set a new password."
+          : "Your closet, your avatar, your AI stylist."}
+      </p>
+
+      <form onSubmit={submit} className="mt-6 flex flex-col gap-3">
+        {mode === "signup" && (
+          <Field label="Name">
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your name"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            />
+          </Field>
+        )}
+        <Field label="Email">
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@email.com"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+          />
+        </Field>
+        {mode !== "forgot" && (
+          <Field label="Password">
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="At least 6 characters"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            />
+          </Field>
+        )}
+
+        <button
+          type="submit"
+          disabled={busy}
+          className="cta mt-2 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+        >
+          {busy && <Loader2 className="size-4 animate-spin" />}
+          {mode === "signup" ? "Create account" : mode === "login" ? "Sign in" : "Send reset link"}
+        </button>
+      </form>
+
+      <div className="mt-5 flex flex-col gap-2 text-sm text-muted-foreground">
+        {mode !== "signup" && (
+          <button onClick={() => setMode("signup")} className="text-left transition-colors hover:text-foreground">
+            New here? <span className="text-primary">Create an account</span>
+          </button>
+        )}
+        {mode !== "login" && (
+          <button onClick={() => setMode("login")} className="text-left transition-colors hover:text-foreground">
+            Already have an account? <span className="text-primary">Sign in</span>
+          </button>
+        )}
+        {mode === "login" && (
+          <button onClick={() => setMode("forgot")} className="text-left transition-colors hover:text-foreground">
+            Forgot your password?
+          </button>
+        )}
+      </div>
+    </Shell>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="glass block rounded-2xl px-4 py-3">
+      <span className="mb-1 block text-[11px] uppercase tracking-wide text-muted-foreground">
+        {label}
+      </span>
+      {children}
+    </label>
+  );
+}
+
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative flex min-h-screen items-center justify-center p-5">
+      <Aurora />
+      <div className="glass w-full max-w-md rounded-4xl p-7">
+        <Link to="/" className="mb-6 flex items-center gap-3">
+          <span className="cta flex size-9 items-center justify-center rounded-2xl">
+            <Sparkles className="size-4 text-primary-foreground" />
+          </span>
+          <span className="font-display text-base font-semibold tracking-tight">Aurea</span>
+        </Link>
+        {children}
+      </div>
+    </div>
+  );
+}
