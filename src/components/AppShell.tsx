@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard,
   Shirt,
@@ -6,9 +7,11 @@ import {
   UserRound,
   Layers,
   Search,
+  LogOut,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Aurora } from "./Aurora";
+import { supabase } from "@/lib/supabase";
 
 const nav = [
   { label: "Home", to: "/dashboard", icon: LayoutDashboard },
