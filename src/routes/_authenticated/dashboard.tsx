@@ -4,7 +4,7 @@ import { AppShell } from "@/components/AppShell";
 import { ItemCard } from "@/components/ItemCard";
 import { items, recommendations, outfits } from "@/data/wardrobe";
 
-export const Route = createFileRoute("/_authenticated/_authenticated/dashboard")({
+export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
       { title: "Wardrobe Dashboard — Aurea AI" },

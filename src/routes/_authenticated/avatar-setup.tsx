@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
 
-export const Route = createFileRoute("/_authenticated/_authenticated/avatar-setup")({
+export const Route = createFileRoute("/_authenticated/avatar-setup")({
   head: () => ({
     meta: [
       { title: "Build Your Avatar — Aurea AI" },
