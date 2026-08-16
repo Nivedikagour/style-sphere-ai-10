@@ -10,7 +10,10 @@ import {
   Upload,
   Sparkles,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
+import { useAuth } from "@/hooks/useAuth";
+import { saveProfile, uploadToWardrobe } from "@/lib/wardrobe.api";
 
 export const Route = createFileRoute("/_authenticated/avatar-setup")({
   head: () => ({
