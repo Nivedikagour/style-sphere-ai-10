@@ -84,7 +84,13 @@ export function AppShell({
             <button className="glass flex size-10 items-center justify-center rounded-full text-muted-foreground sm:hidden">
               <Search className="size-4" />
             </button>
-            <span className="cta size-10 rounded-full" />
+            <button
+              onClick={signOut}
+              aria-label="Sign out"
+              className="glass flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <LogOut className="size-4" />
+            </button>
           </header>
 
           <div className="flex flex-col gap-5 xl:flex-row">
