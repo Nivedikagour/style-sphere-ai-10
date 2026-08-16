@@ -276,11 +276,14 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {fields.map(([label, ph]) => (
-            <label key={label} className="block">
-              <span className="text-xs text-muted-foreground">{label}</span>
+          {measureFields.map((f) => (
+            <label key={f.key} className="block">
+              <span className="text-xs text-muted-foreground">{f.label}</span>
               <input
-                placeholder={ph}
+                inputMode="decimal"
+                placeholder={f.ph}
+                value={values[f.key] ?? ""}
+                onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))}
                 className="glass mt-1.5 w-full rounded-2xl px-4 py-3 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
               />
             </label>
