@@ -223,19 +223,48 @@ function VideoScan({ onBack }: { onBack: () => void }) {
 const shapes = ["Hourglass", "Rectangle", "Pear", "Inverted triangle", "Oval", "Athletic"];
 const skinTones = ["Fair", "Light", "Medium", "Olive", "Tan", "Deep"];
 
+const measureFields = [
+  { key: "height_cm", label: "Height", ph: "175 cm" },
+  { key: "weight_kg", label: "Weight", ph: "68 kg" },
+  { key: "chest_cm", label: "Chest", ph: "94 cm" },
+  { key: "waist_cm", label: "Waist", ph: "78 cm" },
+  { key: "hips_cm", label: "Hips", ph: "98 cm" },
+  { key: "shoulder_cm", label: "Shoulders", ph: "45 cm" },
+] as const;
+
 function DescribeBody({ onBack }: { onBack: () => void }) {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [shape, setShape] = useState(shapes[0]);
   const [tone, setTone] = useState(skinTones[2]);
+  const [busy, setBusy] = useState(false);
+  const [values, setValues] = useState<Record<string, string>>({});
 
-  const fields = [
-    ["Height", "175 cm"],
-    ["Weight", "68 kg"],
-    ["Chest / Bust", "94 cm"],
-    ["Waist", "78 cm"],
-    ["Hips", "98 cm"],
-    ["Shoe size", "EU 42"],
-  ];
+  async function generate() {
+    if (!user) return;
+    setBusy(true);
+    try {
+      const numbers = Object.fromEntries(
+        measureFields
+          .map((f) => [f.key, parseFloat(values[f.key] ?? "")])
+          .filter(([, v]) => Number.isFinite(v as number)),
+      );
+      await saveProfile(user.id, {
+        avatar_mode: "describe",
+        body_shape: shape,
+        skin_tone: tone,
+        onboarded: true,
+        ...numbers,
+      });
+      toast.success("Avatar profile saved");
+      navigate({ to: "/try-on" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not save");
+    } finally {
+      setBusy(false);
+    }
+  }
+
 
   return (
     <div className="animate-rise">
