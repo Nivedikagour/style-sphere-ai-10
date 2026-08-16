@@ -89,13 +89,9 @@ function Landing() {
               See virtual try-on
             </Link>
           </div>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {["Continue with Google", "Continue with Apple"].map((p) => (
-              <Link key={p} to="/auth" className="glass rounded-full px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground">
-                {p}
-              </Link>
-            ))}
-          </div>
+          <p className="mt-6 text-xs text-muted-foreground">
+            Free to start · Email sign-up with verification
+          </p>
 
         </div>
 
