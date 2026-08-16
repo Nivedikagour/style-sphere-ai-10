@@ -32,6 +32,16 @@ export function AppShell({
   children: ReactNode;
   aside?: ReactNode;
 }) {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
   return (
     <div className="relative min-h-screen">
       <Aurora />
