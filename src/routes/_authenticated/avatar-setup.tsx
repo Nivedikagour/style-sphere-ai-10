@@ -209,9 +209,9 @@ function VideoScan({ onBack }: { onBack: () => void }) {
         </p>
 
         <button
-          onClick={() => navigate({ to: "/try-on" })}
+          onClick={generate}
           className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
-          disabled={!file}
+          disabled={!file || busy}
         >
           Generate my avatar <ArrowRight className="size-4" />
         </button>
