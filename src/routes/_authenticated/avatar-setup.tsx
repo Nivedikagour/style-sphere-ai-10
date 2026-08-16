@@ -137,7 +137,30 @@ function BackButton({ onBack }: { onBack: () => void }) {
 
 function VideoScan({ onBack }: { onBack: () => void }) {
   const navigate = useNavigate();
-  const [file, setFile] = useState<string | null>(null);
+  const { user } = useAuth();
+  const [video, setVideo] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const file = video?.name ?? null;
+
+  async function generate() {
+    if (!user || !video) return;
+    setBusy(true);
+    try {
+      const path = await uploadToWardrobe(user.id, video, "avatar");
+      await saveProfile(user.id, {
+        avatar_mode: "video",
+        avatar_video_path: path,
+        onboarded: true,
+      });
+      toast.success("Scan uploaded — building your avatar");
+      navigate({ to: "/try-on" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
 
   return (
     <div className="animate-rise">
