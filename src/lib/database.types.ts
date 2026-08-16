@@ -1,0 +1,75 @@
+export type Json = string | number | boolean | null | { [key: string]: Json } | Json[];
+
+export type ProfileRow = {
+  id: string;
+  email: string | null;
+  full_name: string | null;
+  avatar_mode: "video" | "describe" | null;
+  avatar_video_path: string | null;
+  height_cm: number | null;
+  weight_kg: number | null;
+  chest_cm: number | null;
+  waist_cm: number | null;
+  hips_cm: number | null;
+  shoulder_cm: number | null;
+  body_shape: string | null;
+  skin_tone: string | null;
+  gender: string | null;
+  style_prefs: string[] | null;
+  avoid_colors: string[] | null;
+  onboarded: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type WardrobeItemRow = {
+  id: string;
+  user_id: string;
+  name: string;
+  brand: string | null;
+  category: string;
+  color: string | null;
+  swatch: string | null;
+  season: string | null;
+  fabric: string | null;
+  pattern: string | null;
+  image_path: string | null;
+  worn: number;
+  favorite: boolean;
+  created_at: string;
+};
+
+export type OutfitRow = {
+  id: string;
+  user_id: string;
+  title: string;
+  worn_on: string | null;
+  place: string | null;
+  weather: string | null;
+  mood: string | null;
+  item_ids: string[] | null;
+  pieces: string[] | null;
+  why: string | null;
+  created_at: string;
+};
+
+type Table<Row, Insert = Partial<Row>, Update = Partial<Row>> = {
+  Row: Row;
+  Insert: Insert;
+  Update: Update;
+  Relationships: [];
+};
+
+export type Database = {
+  public: {
+    Tables: {
+      profiles: Table<ProfileRow>;
+      wardrobe_items: Table<WardrobeItemRow>;
+      outfits: Table<OutfitRow>;
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+    Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
+  };
+};
