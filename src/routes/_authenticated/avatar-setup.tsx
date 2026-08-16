@@ -325,8 +325,9 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
         </div>
 
         <button
-          onClick={() => navigate({ to: "/try-on" })}
-          className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
+          onClick={generate}
+          disabled={busy}
+          className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           Generate my avatar <ArrowRight className="size-4" />
         </button>
