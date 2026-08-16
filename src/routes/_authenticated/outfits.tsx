@@ -3,7 +3,7 @@ import { MapPin, CloudSun, Heart } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { outfits } from "@/data/wardrobe";
 
-export const Route = createFileRoute("/outfits")({
+export const Route = createFileRoute("/_authenticated/outfits")({
   head: () => ({
     meta: [
       { title: "Outfit History — Aurea AI" },

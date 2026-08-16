@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard,
   Shirt,
@@ -6,9 +7,11 @@ import {
   UserRound,
   Layers,
   Search,
+  LogOut,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Aurora } from "./Aurora";
+import { supabase } from "@/lib/supabase";
 
 const nav = [
   { label: "Home", to: "/dashboard", icon: LayoutDashboard },
@@ -29,6 +32,16 @@ export function AppShell({
   children: ReactNode;
   aside?: ReactNode;
 }) {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
   return (
     <div className="relative min-h-screen">
       <Aurora />
@@ -71,7 +84,13 @@ export function AppShell({
             <button className="glass flex size-10 items-center justify-center rounded-full text-muted-foreground sm:hidden">
               <Search className="size-4" />
             </button>
-            <span className="cta size-10 rounded-full" />
+            <button
+              onClick={signOut}
+              aria-label="Sign out"
+              className="glass flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <LogOut className="size-4" />
+            </button>
           </header>
 
           <div className="flex flex-col gap-5 xl:flex-row">

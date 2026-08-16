@@ -9,42 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WardrobeRouteImport } from './routes/wardrobe'
-import { Route as TryOnRouteImport } from './routes/try-on'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as OutfitsRouteImport } from './routes/outfits'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AvatarSetupRouteImport } from './routes/avatar-setup'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedWardrobeRouteImport } from './routes/_authenticated/wardrobe'
+import { Route as AuthenticatedTryOnRouteImport } from './routes/_authenticated/try-on'
+import { Route as AuthenticatedOutfitsRouteImport } from './routes/_authenticated/outfits'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedAvatarSetupRouteImport } from './routes/_authenticated/avatar-setup'
 
-const WardrobeRoute = WardrobeRouteImport.update({
-  id: '/wardrobe',
-  path: '/wardrobe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TryOnRoute = TryOnRouteImport.update({
-  id: '/try-on',
-  path: '/try-on',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const OutfitsRoute = OutfitsRouteImport.update({
-  id: '/outfits',
-  path: '/outfits',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AvatarSetupRoute = AvatarSetupRouteImport.update({
-  id: '/avatar-setup',
-  path: '/avatar-setup',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -52,91 +44,115 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedWardrobeRoute = AuthenticatedWardrobeRouteImport.update({
+  id: '/wardrobe',
+  path: '/wardrobe',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTryOnRoute = AuthenticatedTryOnRouteImport.update({
+  id: '/try-on',
+  path: '/try-on',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOutfitsRoute = AuthenticatedOutfitsRouteImport.update({
+  id: '/outfits',
+  path: '/outfits',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAvatarSetupRoute =
+  AuthenticatedAvatarSetupRouteImport.update({
+    id: '/avatar-setup',
+    path: '/avatar-setup',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/avatar-setup': typeof AvatarSetupRoute
-  '/dashboard': typeof DashboardRoute
-  '/outfits': typeof OutfitsRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/try-on': typeof TryOnRoute
-  '/wardrobe': typeof WardrobeRoute
+  '/avatar-setup': typeof AuthenticatedAvatarSetupRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/outfits': typeof AuthenticatedOutfitsRoute
+  '/try-on': typeof AuthenticatedTryOnRoute
+  '/wardrobe': typeof AuthenticatedWardrobeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/avatar-setup': typeof AvatarSetupRoute
-  '/dashboard': typeof DashboardRoute
-  '/outfits': typeof OutfitsRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/try-on': typeof TryOnRoute
-  '/wardrobe': typeof WardrobeRoute
+  '/avatar-setup': typeof AuthenticatedAvatarSetupRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/outfits': typeof AuthenticatedOutfitsRoute
+  '/try-on': typeof AuthenticatedTryOnRoute
+  '/wardrobe': typeof AuthenticatedWardrobeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/avatar-setup': typeof AvatarSetupRoute
-  '/dashboard': typeof DashboardRoute
-  '/outfits': typeof OutfitsRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/try-on': typeof TryOnRoute
-  '/wardrobe': typeof WardrobeRoute
+  '/_authenticated/avatar-setup': typeof AuthenticatedAvatarSetupRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/outfits': typeof AuthenticatedOutfitsRoute
+  '/_authenticated/try-on': typeof AuthenticatedTryOnRoute
+  '/_authenticated/wardrobe': typeof AuthenticatedWardrobeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/sitemap.xml'
     | '/avatar-setup'
     | '/dashboard'
     | '/outfits'
-    | '/sitemap.xml'
     | '/try-on'
     | '/wardrobe'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/sitemap.xml'
     | '/avatar-setup'
     | '/dashboard'
     | '/outfits'
-    | '/sitemap.xml'
     | '/try-on'
     | '/wardrobe'
   id:
     | '__root__'
     | '/'
-    | '/avatar-setup'
-    | '/dashboard'
-    | '/outfits'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
     | '/sitemap.xml'
-    | '/try-on'
-    | '/wardrobe'
+    | '/_authenticated/avatar-setup'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/outfits'
+    | '/_authenticated/try-on'
+    | '/_authenticated/wardrobe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AvatarSetupRoute: typeof AvatarSetupRoute
-  DashboardRoute: typeof DashboardRoute
-  OutfitsRoute: typeof OutfitsRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  TryOnRoute: typeof TryOnRoute
-  WardrobeRoute: typeof WardrobeRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/wardrobe': {
-      id: '/wardrobe'
-      path: '/wardrobe'
-      fullPath: '/wardrobe'
-      preLoaderRoute: typeof WardrobeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/try-on': {
-      id: '/try-on'
-      path: '/try-on'
-      fullPath: '/try-on'
-      preLoaderRoute: typeof TryOnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -144,25 +160,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/outfits': {
-      id: '/outfits'
-      path: '/outfits'
-      fullPath: '/outfits'
-      preLoaderRoute: typeof OutfitsRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/avatar-setup': {
-      id: '/avatar-setup'
-      path: '/avatar-setup'
-      fullPath: '/avatar-setup'
-      preLoaderRoute: typeof AvatarSetupRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -172,17 +188,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/wardrobe': {
+      id: '/_authenticated/wardrobe'
+      path: '/wardrobe'
+      fullPath: '/wardrobe'
+      preLoaderRoute: typeof AuthenticatedWardrobeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/try-on': {
+      id: '/_authenticated/try-on'
+      path: '/try-on'
+      fullPath: '/try-on'
+      preLoaderRoute: typeof AuthenticatedTryOnRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/outfits': {
+      id: '/_authenticated/outfits'
+      path: '/outfits'
+      fullPath: '/outfits'
+      preLoaderRoute: typeof AuthenticatedOutfitsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/avatar-setup': {
+      id: '/_authenticated/avatar-setup'
+      path: '/avatar-setup'
+      fullPath: '/avatar-setup'
+      preLoaderRoute: typeof AuthenticatedAvatarSetupRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAvatarSetupRoute: typeof AuthenticatedAvatarSetupRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedOutfitsRoute: typeof AuthenticatedOutfitsRoute
+  AuthenticatedTryOnRoute: typeof AuthenticatedTryOnRoute
+  AuthenticatedWardrobeRoute: typeof AuthenticatedWardrobeRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAvatarSetupRoute: AuthenticatedAvatarSetupRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedOutfitsRoute: AuthenticatedOutfitsRoute,
+  AuthenticatedTryOnRoute: AuthenticatedTryOnRoute,
+  AuthenticatedWardrobeRoute: AuthenticatedWardrobeRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AvatarSetupRoute: AvatarSetupRoute,
-  DashboardRoute: DashboardRoute,
-  OutfitsRoute: OutfitsRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  TryOnRoute: TryOnRoute,
-  WardrobeRoute: WardrobeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

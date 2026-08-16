@@ -5,7 +5,7 @@ import { AppShell } from "@/components/AppShell";
 import { items } from "@/data/wardrobe";
 import heroAvatar from "@/assets/hero-avatar.jpg";
 
-export const Route = createFileRoute("/try-on")({
+export const Route = createFileRoute("/_authenticated/try-on")({
   head: () => ({
     meta: [
       { title: "Virtual Try-On — Aurea AI" },

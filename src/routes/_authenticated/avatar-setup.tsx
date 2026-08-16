@@ -10,9 +10,12 @@ import {
   Upload,
   Sparkles,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
+import { useAuth } from "@/hooks/useAuth";
+import { saveProfile, uploadToWardrobe } from "@/lib/wardrobe.api";
 
-export const Route = createFileRoute("/avatar-setup")({
+export const Route = createFileRoute("/_authenticated/avatar-setup")({
   head: () => ({
     meta: [
       { title: "Build Your Avatar — Aurea AI" },
@@ -137,7 +140,30 @@ function BackButton({ onBack }: { onBack: () => void }) {
 
 function VideoScan({ onBack }: { onBack: () => void }) {
   const navigate = useNavigate();
-  const [file, setFile] = useState<string | null>(null);
+  const { user } = useAuth();
+  const [video, setVideo] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const file = video?.name ?? null;
+
+  async function generate() {
+    if (!user || !video) return;
+    setBusy(true);
+    try {
+      const path = await uploadToWardrobe(user.id, video, "avatar");
+      await saveProfile(user.id, {
+        avatar_mode: "video",
+        avatar_video_path: path,
+        onboarded: true,
+      });
+      toast.success("Scan uploaded — building your avatar");
+      navigate({ to: "/try-on" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
 
   return (
     <div className="animate-rise">
@@ -160,7 +186,7 @@ function VideoScan({ onBack }: { onBack: () => void }) {
             type="file"
             accept="video/*"
             className="hidden"
-            onChange={(e) => setFile(e.target.files?.[0]?.name ?? null)}
+            onChange={(e) => setVideo(e.target.files?.[0] ?? null)}
           />
         </label>
 
@@ -183,9 +209,9 @@ function VideoScan({ onBack }: { onBack: () => void }) {
         </p>
 
         <button
-          onClick={() => navigate({ to: "/try-on" })}
+          onClick={generate}
           className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5 disabled:opacity-50"
-          disabled={!file}
+          disabled={!file || busy}
         >
           Generate my avatar <ArrowRight className="size-4" />
         </button>
@@ -197,19 +223,48 @@ function VideoScan({ onBack }: { onBack: () => void }) {
 const shapes = ["Hourglass", "Rectangle", "Pear", "Inverted triangle", "Oval", "Athletic"];
 const skinTones = ["Fair", "Light", "Medium", "Olive", "Tan", "Deep"];
 
+const measureFields = [
+  { key: "height_cm", label: "Height", ph: "175 cm" },
+  { key: "weight_kg", label: "Weight", ph: "68 kg" },
+  { key: "chest_cm", label: "Chest", ph: "94 cm" },
+  { key: "waist_cm", label: "Waist", ph: "78 cm" },
+  { key: "hips_cm", label: "Hips", ph: "98 cm" },
+  { key: "shoulder_cm", label: "Shoulders", ph: "45 cm" },
+] as const;
+
 function DescribeBody({ onBack }: { onBack: () => void }) {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [shape, setShape] = useState(shapes[0]);
   const [tone, setTone] = useState(skinTones[2]);
+  const [busy, setBusy] = useState(false);
+  const [values, setValues] = useState<Record<string, string>>({});
 
-  const fields = [
-    ["Height", "175 cm"],
-    ["Weight", "68 kg"],
-    ["Chest / Bust", "94 cm"],
-    ["Waist", "78 cm"],
-    ["Hips", "98 cm"],
-    ["Shoe size", "EU 42"],
-  ];
+  async function generate() {
+    if (!user) return;
+    setBusy(true);
+    try {
+      const numbers = Object.fromEntries(
+        measureFields
+          .map((f) => [f.key, parseFloat(values[f.key] ?? "")])
+          .filter(([, v]) => Number.isFinite(v as number)),
+      );
+      await saveProfile(user.id, {
+        avatar_mode: "describe",
+        body_shape: shape,
+        skin_tone: tone,
+        onboarded: true,
+        ...numbers,
+      });
+      toast.success("Avatar profile saved");
+      navigate({ to: "/try-on" });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not save");
+    } finally {
+      setBusy(false);
+    }
+  }
+
 
   return (
     <div className="animate-rise">
@@ -221,11 +276,14 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {fields.map(([label, ph]) => (
-            <label key={label} className="block">
-              <span className="text-xs text-muted-foreground">{label}</span>
+          {measureFields.map((f) => (
+            <label key={f.key} className="block">
+              <span className="text-xs text-muted-foreground">{f.label}</span>
               <input
-                placeholder={ph}
+                inputMode="decimal"
+                placeholder={f.ph}
+                value={values[f.key] ?? ""}
+                onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))}
                 className="glass mt-1.5 w-full rounded-2xl px-4 py-3 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
               />
             </label>
@@ -267,8 +325,9 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
         </div>
 
         <button
-          onClick={() => navigate({ to: "/try-on" })}
-          className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
+          onClick={generate}
+          disabled={busy}
+          className="cta mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           Generate my avatar <ArrowRight className="size-4" />
         </button>
