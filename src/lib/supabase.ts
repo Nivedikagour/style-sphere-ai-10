@@ -10,7 +10,7 @@ export const SUPABASE_URL = "https://dnypjejczhvzjkbjbzfv.supabase.co";
 
 export const SUPABASE_PUBLISHABLE_KEY =
   (import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] as string | undefined) ??
-  "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+  "sb_publishable_Cx9u8oxKYTelhdUnauBasw_scMR36DI";
 
 export const isSupabaseConfigured =
   SUPABASE_PUBLISHABLE_KEY !== "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
