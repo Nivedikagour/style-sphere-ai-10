@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Sparkles, Mail, Loader2, ArrowLeft } from "lucide-react";
+import { Sparkles, Mail, Loader2, ArrowLeft, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
@@ -37,10 +37,17 @@ function AuthPage() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<"verify" | "reset" | null>(null);
+  const [cooldown, setCooldown] = useState(0);
 
   useEffect(() => {
     if (!loading && session) navigate({ to: "/dashboard", replace: true });
   }, [loading, session, navigate]);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -84,6 +91,32 @@ function AuthPage() {
     }
   }
 
+  async function resend() {
+    if (cooldown > 0 || busy) return;
+    setBusy(true);
+    try {
+      if (sent === "verify") {
+        const { error } = await supabase.auth.resend({
+          type: "signup",
+          email,
+          options: { emailRedirectTo: `${window.location.origin}/auth` },
+        });
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+      }
+      toast.success("Email sent again — check your inbox");
+      setCooldown(45);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not resend the email");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (sent) {
     return (
       <Shell>
@@ -93,15 +126,29 @@ function AuthPage() {
         <h1 className="font-display text-2xl font-semibold">Check your inbox</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {sent === "verify"
-            ? `We sent a verification link to ${email}. Confirm it and you'll land straight in your wardrobe.`
+            ? `We sent a verification link to ${email}. Open it on this device and you'll land straight in your wardrobe.`
             : `We sent a password reset link to ${email}.`}
         </p>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          Nothing after a minute? Check spam/promotions, and make sure the address is spelled right.
+        </p>
+
+        <button
+          onClick={resend}
+          disabled={busy || cooldown > 0}
+          className="cta mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+        >
+          {busy ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
+          {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend email"}
+        </button>
+
         <button
           onClick={() => {
             setSent(null);
+            setCooldown(0);
             setMode("login");
           }}
-          className="glass mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm"
+          className="glass mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm"
         >
           <ArrowLeft className="size-4" /> Back to sign in
         </button>
