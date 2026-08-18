@@ -69,6 +69,7 @@ function AuthPage() {
         if (error) throw error;
         if (!data.session) {
           setSent("verify");
+          setCooldown(45);
         } else {
           navigate({ to: "/avatar-setup" });
         }
@@ -83,6 +84,7 @@ function AuthPage() {
         });
         if (error) throw error;
         setSent("reset");
+        setCooldown(45);
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
