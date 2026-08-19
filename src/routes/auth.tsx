@@ -71,13 +71,13 @@ function AuthPage() {
           setSent("verify");
           setCooldown(45);
         } else {
-          navigate({ to: "/avatar-setup" });
+          navigate({ to: "/consent" });
         }
       } else if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         toast.success("Welcome back");
-        navigate({ to: "/dashboard" });
+        navigate({ to: "/consent" });
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
