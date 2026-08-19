@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ShieldCheck,
   MapPin,
@@ -13,7 +13,7 @@ import {
 import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
 import { useAuth } from "@/hooks/useAuth";
-import { saveConsent, requestLocation, type ConsentRecord } from "@/lib/consent";
+import { saveConsent, getConsent, requestLocation, type ConsentRecord } from "@/lib/consent";
 
 export const Route = createFileRoute("/_authenticated/consent")({
   head: () => ({
@@ -73,6 +73,10 @@ function ConsentScreen() {
   const [locating, setLocating] = useState(false);
   const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (user && getConsent(user.id)) navigate({ to: "/dashboard", replace: true });
+  }, [user, navigate]);
 
   function persist(location: ConsentRecord["location"], c: ConsentRecord["coords"]) {
     if (!user) return;
