@@ -127,24 +127,35 @@ function Dashboard() {
   );
 }
 
-function RecommendationPanel() {
+function RecommendationPanel({ picks, loading }: { picks: StylistPick[]; loading: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="glass rounded-3xl p-5">
         <h2 className="text-sm font-semibold">AI stylist picks</h2>
         <div className="mt-4 flex flex-col gap-4">
-          {recommendations.map((r) => (
-            <div key={r.id} className="rounded-2xl border border-glass-border p-4">
+          {loading && (
+            <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="size-3.5 animate-spin" /> Reading today's trends…
+            </p>
+          )}
+          {!loading && picks.length === 0 && (
+            <p className="text-xs text-muted-foreground">
+              Allow location to get weather- and trend-aware picks.
+            </p>
+          )}
+          {picks.map((r) => (
+            <div key={r.look} className="rounded-2xl border border-glass-border p-4">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>{r.title}</span>
-                <span className="text-primary">{r.score}%</span>
+                <span>Trending</span>
+                <span className="text-primary">{r.trend}</span>
               </div>
               <p className="mt-2 text-sm font-medium">{r.look}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{r.reason}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{r.why}</p>
             </div>
           ))}
         </div>
       </div>
+
       <div className="glass rounded-3xl p-5">
         <h2 className="text-sm font-semibold">Ask your stylist</h2>
         <p className="mt-2 text-xs text-muted-foreground">
