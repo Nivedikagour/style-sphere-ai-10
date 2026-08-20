@@ -1,8 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shirt, Footprints, Watch, Sparkles, CloudSun, Clock, ArrowRight } from "lucide-react";
+import { Shirt, Footprints, Watch, Sparkles, CloudSun, Clock, ArrowRight, Loader2, MapPin } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ItemCard } from "@/components/ItemCard";
-import { items, recommendations, outfits } from "@/data/wardrobe";
+import { items, outfits } from "@/data/wardrobe";
+import { useLiveWeather, useStylistBrief } from "@/hooks/useLiveWeather";
+import type { StylistPick } from "@/lib/stylist.functions";
+
+
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -25,12 +29,23 @@ const stats = [
   { label: "Outfits saved", value: 46, icon: Sparkles },
 ];
 
+const wardrobeNames = items.map((i) => i.name);
+
 function Dashboard() {
+  const { data: weather, isLoading: weatherLoading, denied } = useLiveWeather();
+  const { data: brief, isLoading: briefLoading } = useStylistBrief(wardrobeNames);
+
+  const subtitle = weather
+    ? `${weather.tempC}°C · ${weather.description} in ${weather.city}`
+    : denied
+      ? "Turn on location for weather-aware picks"
+      : "Reading your local weather…";
+
   return (
     <AppShell
-      title="Good morning, Aariz"
-      subtitle="29°C · Humid in Mumbai — light layers recommended"
-      aside={<RecommendationPanel />}
+      title="Good morning"
+      subtitle={subtitle}
+      aside={<RecommendationPanel picks={brief?.picks ?? []} loading={briefLoading} />}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
@@ -46,11 +61,26 @@ function Dashboard() {
         <div className="glass rounded-3xl p-6 lg:col-span-2">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <CloudSun className="size-4 text-primary" /> Weather recommendation
+            {weather && (
+              <span className="ml-auto inline-flex items-center gap-1">
+                <MapPin className="size-3.5" /> {weather.city}
+                {weather.country ? `, ${weather.country}` : ""}
+              </span>
+            )}
           </div>
-          <h2 className="mt-3 text-xl font-semibold">Ribbed Tank + Pleated Cream Trousers</h2>
+          <h2 className="mt-3 text-xl font-semibold">
+            {briefLoading || weatherLoading ? (
+              <span className="inline-flex items-center gap-2 text-muted-foreground">
+                <Loader2 className="size-4 animate-spin" /> Styling for today…
+              </span>
+            ) : (
+              (brief?.headline ?? "Turn on location for weather-aware picks")
+            )}
+          </h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-            Humidity is at 78%. Breathable cotton with a loose leg keeps airflow, and a light palette
-            reflects the afternoon sun. Finish with the silver watch for a cool-tone accent.
+            {weather
+              ? `Feels like ${weather.feelsLikeC}°C, humidity ${weather.humidity}%, wind ${weather.windKph} km/h. ${brief?.picks[0]?.why ?? ""}`
+              : "Allow location access and Aurea will match today's weather and local trends to your wardrobe."}
           </p>
           <Link to="/try-on" className="cta mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground">
             Try it on <ArrowRight className="size-4" />
@@ -61,11 +91,11 @@ function Dashboard() {
             <Sparkles className="size-4 text-primary" /> Fashion tip of the day
           </div>
           <p className="mt-3 text-sm leading-relaxed">
-            Keep contrast low and texture high. Cream on white looks expensive when the fabrics
-            differ — linen against knit, suede against cotton.
+            {brief?.tip ?? "Keep contrast low and texture high — linen against knit always reads expensive."}
           </p>
         </div>
       </div>
+
 
       <section className="mt-6">
         <div className="mb-3 flex items-center justify-between">
@@ -99,24 +129,35 @@ function Dashboard() {
   );
 }
 
-function RecommendationPanel() {
+function RecommendationPanel({ picks, loading }: { picks: StylistPick[]; loading: boolean }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="glass rounded-3xl p-5">
         <h2 className="text-sm font-semibold">AI stylist picks</h2>
         <div className="mt-4 flex flex-col gap-4">
-          {recommendations.map((r) => (
-            <div key={r.id} className="rounded-2xl border border-glass-border p-4">
+          {loading && (
+            <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="size-3.5 animate-spin" /> Reading today's trends…
+            </p>
+          )}
+          {!loading && picks.length === 0 && (
+            <p className="text-xs text-muted-foreground">
+              Allow location to get weather- and trend-aware picks.
+            </p>
+          )}
+          {picks.map((r) => (
+            <div key={r.look} className="rounded-2xl border border-glass-border p-4">
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>{r.title}</span>
-                <span className="text-primary">{r.score}%</span>
+                <span>Trending</span>
+                <span className="text-primary">{r.trend}</span>
               </div>
               <p className="mt-2 text-sm font-medium">{r.look}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{r.reason}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{r.why}</p>
             </div>
           ))}
         </div>
       </div>
+
       <div className="glass rounded-3xl p-5">
         <h2 className="text-sm font-semibold">Ask your stylist</h2>
         <p className="mt-2 text-xs text-muted-foreground">
