@@ -27,12 +27,23 @@ const stats = [
   { label: "Outfits saved", value: 46, icon: Sparkles },
 ];
 
+const wardrobeNames = items.map((i) => i.name);
+
 function Dashboard() {
+  const { data: weather, isLoading: weatherLoading, denied } = useLiveWeather();
+  const { data: brief, isLoading: briefLoading } = useStylistBrief(wardrobeNames);
+
+  const subtitle = weather
+    ? `${weather.tempC}°C · ${weather.description} in ${weather.city}`
+    : denied
+      ? "Turn on location for weather-aware picks"
+      : "Reading your local weather…";
+
   return (
     <AppShell
-      title="Good morning, Aariz"
-      subtitle="29°C · Humid in Mumbai — light layers recommended"
-      aside={<RecommendationPanel />}
+      title="Good morning"
+      subtitle={subtitle}
+      aside={<RecommendationPanel picks={brief?.picks ?? []} loading={briefLoading} />}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
@@ -48,11 +59,26 @@ function Dashboard() {
         <div className="glass rounded-3xl p-6 lg:col-span-2">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <CloudSun className="size-4 text-primary" /> Weather recommendation
+            {weather && (
+              <span className="ml-auto inline-flex items-center gap-1">
+                <MapPin className="size-3.5" /> {weather.city}
+                {weather.country ? `, ${weather.country}` : ""}
+              </span>
+            )}
           </div>
-          <h2 className="mt-3 text-xl font-semibold">Ribbed Tank + Pleated Cream Trousers</h2>
+          <h2 className="mt-3 text-xl font-semibold">
+            {briefLoading || weatherLoading ? (
+              <span className="inline-flex items-center gap-2 text-muted-foreground">
+                <Loader2 className="size-4 animate-spin" /> Styling for today…
+              </span>
+            ) : (
+              (brief?.headline ?? "Turn on location for weather-aware picks")
+            )}
+          </h2>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-            Humidity is at 78%. Breathable cotton with a loose leg keeps airflow, and a light palette
-            reflects the afternoon sun. Finish with the silver watch for a cool-tone accent.
+            {weather
+              ? `Feels like ${weather.feelsLikeC}°C, humidity ${weather.humidity}%, wind ${weather.windKph} km/h. ${brief?.picks[0]?.why ?? ""}`
+              : "Allow location access and Aurea will match today's weather and local trends to your wardrobe."}
           </p>
           <Link to="/try-on" className="cta mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground">
             Try it on <ArrowRight className="size-4" />
@@ -63,11 +89,11 @@ function Dashboard() {
             <Sparkles className="size-4 text-primary" /> Fashion tip of the day
           </div>
           <p className="mt-3 text-sm leading-relaxed">
-            Keep contrast low and texture high. Cream on white looks expensive when the fabrics
-            differ — linen against knit, suede against cotton.
+            {brief?.tip ?? "Keep contrast low and texture high — linen against knit always reads expensive."}
           </p>
         </div>
       </div>
+
 
       <section className="mt-6">
         <div className="mb-3 flex items-center justify-between">
