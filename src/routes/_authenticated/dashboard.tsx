@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shirt, Footprints, Watch, Sparkles, CloudSun, Clock, ArrowRight } from "lucide-react";
+import { Shirt, Footprints, Watch, Sparkles, CloudSun, Clock, ArrowRight, Loader2, MapPin } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ItemCard } from "@/components/ItemCard";
-import { items, recommendations, outfits } from "@/data/wardrobe";
+import { items, outfits } from "@/data/wardrobe";
+import { useLiveWeather, useStylistBrief } from "@/hooks/useLiveWeather";
+
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
