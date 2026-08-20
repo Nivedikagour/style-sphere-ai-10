@@ -4,6 +4,8 @@ import { AppShell } from "@/components/AppShell";
 import { ItemCard } from "@/components/ItemCard";
 import { items, outfits } from "@/data/wardrobe";
 import { useLiveWeather, useStylistBrief } from "@/hooks/useLiveWeather";
+import type { StylistPick } from "@/lib/stylist.functions";
+
 
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
