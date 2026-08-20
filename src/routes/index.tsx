@@ -129,30 +129,6 @@ function Landing() {
         </div>
       </section>
 
-      <section id="how" className="mx-auto max-w-7xl px-5 pb-24">
-        <div className="glass rounded-4xl p-8 sm:p-12">
-          <h2 className="text-3xl font-semibold sm:text-4xl">Three steps to a smarter closet</h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {[
-              ["01", "Set up your profile", "Measurements, skin tone, styles you love and colors you avoid."],
-              ["02", "Build your avatar", "A 360° scan, or Privacy Mode with a generic face and your real proportions."],
-              ["03", "Upload & wear", "Every piece is auto-tagged, every outfit is remembered and restyled."],
-            ].map(([n, t, b]) => (
-              <div key={n}>
-                <span className="text-gradient font-display text-4xl font-semibold">{n}</span>
-                <h3 className="mt-3 text-base font-semibold">{t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b}</p>
-              </div>
-            ))}
-          </div>
-          <Link
-            to="/dashboard"
-            className="cta mt-10 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground"
-          >
-            Enter the dashboard <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </section>
 
       <footer className="mx-auto max-w-7xl px-5 pb-10 text-sm text-muted-foreground">
         © {new Date().getFullYear()} Aurea · Your intelligent fashion companion
