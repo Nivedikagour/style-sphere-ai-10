@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sparkles, Shirt, Wand2, Plane, ScanFace, MessageCircle, ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
-import heroAvatar from "@/assets/hero-avatar.jpg";
+import heroAvatar from "@/assets/hero-avatar.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
