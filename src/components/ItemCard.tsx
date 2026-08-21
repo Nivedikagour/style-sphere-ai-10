@@ -3,17 +3,14 @@ import type { Item } from "@/data/wardrobe";
 
 export function ItemCard({ item }: { item: Item }) {
   return (
-    <article className="glass glass-hover hover:glass-hover-on group relative overflow-hidden rounded-3xl p-3">
-      <div className="relative aspect-square overflow-hidden rounded-2xl border border-glass-border">
+    <article className="group relative rounded-3xl border border-border bg-card p-3 transition-transform duration-500 hover:-translate-y-1">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-secondary">
         <div
-          className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
-          style={{
-            background: `radial-gradient(120% 100% at 30% 10%, color-mix(in oklab, ${item.swatch} 92%, white), color-mix(in oklab, ${item.swatch} 65%, black))`,
-          }}
+          className="absolute inset-6 rounded-2xl transition-transform duration-700 group-hover:scale-105"
+          style={{ background: item.swatch }}
         />
-        <div className="absolute inset-x-4 bottom-4 h-10 rounded-full bg-background/10 blur-xl" />
         <button
-          className="glass absolute right-2 top-2 flex size-8 items-center justify-center rounded-full"
+          className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/70 transition-colors hover:bg-background"
           aria-label="Favorite"
         >
           <Heart
