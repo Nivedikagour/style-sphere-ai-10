@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sparkles, Shirt, Wand2, Plane, ScanFace, MessageCircle, ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
-import heroAvatar from "@/assets/hero-avatar.jpg";
+import heroAvatar from "@/assets/hero-avatar.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -98,7 +98,7 @@ function Landing() {
         <div className="relative animate-float">
           <div className="overflow-hidden rounded-4xl border border-border bg-secondary/50">
             <img
-              src={heroAvatar}
+              src={heroAvatar.url}
               alt="Avatar surrounded by floating garments"
               width={1200}
               height={1408}
