@@ -96,20 +96,21 @@ function Landing() {
         </div>
 
         <div className="relative animate-float">
-          <div className="glass overflow-hidden rounded-4xl p-3">
+          <div className="overflow-hidden rounded-4xl border border-border bg-secondary/50">
             <img
               src={heroAvatar}
-              alt="Translucent 3D avatar surrounded by floating garments"
+              alt="Avatar surrounded by floating garments"
               width={1200}
               height={1408}
-              className="w-full rounded-3xl object-cover"
+              className="w-full rounded-4xl object-cover"
             />
           </div>
-          <div className="glass absolute -left-4 bottom-10 hidden w-52 rounded-3xl p-4 sm:block">
+          <div className="absolute -left-4 bottom-10 hidden w-52 rounded-3xl border border-border bg-card p-4 sm:block">
             <p className="text-xs text-muted-foreground">Today&apos;s pick · 94% match</p>
             <p className="mt-1 text-sm font-medium">Tank + Cream Trousers + White Sneakers</p>
           </div>
         </div>
+
       </section>
 
       <section id="features" className="mx-auto max-w-7xl px-5 py-16">
