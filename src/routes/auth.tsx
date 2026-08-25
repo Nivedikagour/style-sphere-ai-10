@@ -28,6 +28,12 @@ export const Route = createFileRoute("/auth")({
 
 type Mode = "login" | "signup" | "forgot";
 
+const PUBLIC_APP_URL = "https://style-sphere-ai-10.lovable.app";
+
+function authRedirect(path: "/auth" | "/reset-password") {
+  return new URL(path, PUBLIC_APP_URL).toString();
+}
+
 function AuthPage() {
   const navigate = useNavigate();
   const { session, loading } = useAuth();
@@ -62,7 +68,8 @@ function AuthPage() {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth`,
+            // Always send mobile users to the public app, not the temporary preview URL.
+            emailRedirectTo: authRedirect("/auth"),
             data: { full_name: name },
           },
         });
@@ -80,7 +87,7 @@ function AuthPage() {
         navigate({ to: "/dashboard" });
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: authRedirect("/reset-password"),
         });
         if (error) throw error;
         setSent("reset");
@@ -101,12 +108,12 @@ function AuthPage() {
         const { error } = await supabase.auth.resend({
           type: "signup",
           email,
-          options: { emailRedirectTo: `${window.location.origin}/auth` },
+          options: { emailRedirectTo: authRedirect("/auth") },
         });
         if (error) throw error;
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: authRedirect("/reset-password"),
         });
         if (error) throw error;
       }
