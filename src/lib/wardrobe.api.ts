@@ -61,6 +61,21 @@ export async function fetchOutfits(userId: string) {
   return (data ?? []) as OutfitRow[];
 }
 
+export async function createOutfit(userId: string, outfit: Partial<OutfitRow>) {
+  const { data, error } = await supabase
+    .from("outfits")
+    .insert({ user_id: userId, title: outfit.title ?? "Saved look", ...outfit })
+    .select()
+    .single();
+  if (error) throw error;
+  return data as OutfitRow;
+}
+
+export async function deleteOutfit(id: string) {
+  const { error } = await supabase.from("outfits").delete().eq("id", id);
+  if (error) throw error;
+}
+
 export async function uploadToWardrobe(userId: string, file: File, folder = "items") {
   const ext = file.name.split(".").pop() ?? "bin";
   const path = `${userId}/${folder}/${crypto.randomUUID()}.${ext}`;
