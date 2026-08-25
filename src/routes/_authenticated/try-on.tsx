@@ -3,7 +3,7 @@ import { useState } from "react";
 import { RotateCcw, Plus, Minus, Heart, ArrowUpRight, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { items } from "@/data/wardrobe";
-import heroAvatar from "@/assets/hero-avatar.jpg";
+import heroAvatar from "@/assets/hero-avatar.jpg.asset.json";
 
 export const Route = createFileRoute("/_authenticated/try-on")({
   head: () => ({
@@ -82,7 +82,7 @@ function TryOn() {
 
         <div className="relative mx-auto flex h-[30rem] max-w-md items-end justify-center">
           <img
-            src={heroAvatar}
+            src={heroAvatar.url}
             alt="Avatar wearing the selected outfit"
             loading="lazy"
             width={1200}
