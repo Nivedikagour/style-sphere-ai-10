@@ -1,20 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shirt, Footprints, Watch, Sparkles, CloudSun, Clock, ArrowRight, Loader2, MapPin } from "lucide-react";
+import { Shirt, Footprints, Watch, Sparkles, CloudSun, ArrowRight, Loader2, MapPin } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ItemCard } from "@/components/ItemCard";
-import { items, outfits } from "@/data/wardrobe";
+import { Avatar3D, garmentsFrom } from "@/components/Avatar3D";
+import { useItems, useOutfits, useProfile, useWardrobeMutations } from "@/hooks/useWardrobe";
 import { useLiveWeather, useStylistBrief } from "@/hooks/useLiveWeather";
 import type { StylistPick } from "@/lib/stylist.functions";
-
-
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
       { title: "Wardrobe Dashboard — Aurea AI" },
-      { name: "description", content: "Your closet at a glance: totals, recently worn pieces, weather-aware picks and today's AI fashion tip." },
+      { name: "description", content: "Your closet at a glance: totals, recently added pieces, weather-aware picks and today's AI fashion tip." },
       { property: "og:title", content: "Wardrobe Dashboard — Aurea AI" },
-      { property: "og:description", content: "Totals, recently worn pieces, weather-aware picks and daily AI styling tips." },
+      { property: "og:description", content: "Totals, recently added pieces, weather-aware picks and daily AI styling tips." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -22,18 +21,23 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
 });
 
-const stats = [
-  { label: "Clothes", value: 128, icon: Shirt },
-  { label: "Shoes", value: 14, icon: Footprints },
-  { label: "Accessories", value: 23, icon: Watch },
-  { label: "Outfits saved", value: 46, icon: Sparkles },
-];
-
-const wardrobeNames = items.map((i) => i.name);
-
 function Dashboard() {
+  const { data: items } = useItems();
+  const { data: outfits } = useOutfits();
+  const { data: profile } = useProfile();
+  const { setFavorite, removeItem } = useWardrobeMutations();
   const { data: weather, isLoading: weatherLoading, denied } = useLiveWeather();
-  const { data: brief, isLoading: briefLoading } = useStylistBrief(wardrobeNames);
+  const { data: brief, isLoading: briefLoading } = useStylistBrief(items.map((i) => i.name));
+
+  const count = (match: (c: string) => boolean) =>
+    items.filter((i) => match(i.category.toLowerCase())).length;
+
+  const stats = [
+    { label: "Clothes", value: count((c) => c.includes("upper") || c.includes("bottom") || c.includes("outer")), icon: Shirt },
+    { label: "Shoes", value: count((c) => c.includes("foot")), icon: Footprints },
+    { label: "Accessories", value: count((c) => c.includes("access")), icon: Watch },
+    { label: "Outfits saved", value: outfits.length, icon: Sparkles },
+  ];
 
   const subtitle = weather
     ? `${weather.tempC}°C · ${weather.description} in ${weather.city}`
@@ -96,7 +100,6 @@ function Dashboard() {
         </div>
       </div>
 
-
       <section className="mt-6">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Recently added</h2>
@@ -104,26 +107,53 @@ function Dashboard() {
             View wardrobe
           </Link>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {items.slice(0, 4).map((i) => (
-            <ItemCard key={i.id} item={i} />
-          ))}
-        </div>
+        {items.length === 0 ? (
+          <Link
+            to="/wardrobe"
+            className="flex flex-col items-center gap-2 rounded-3xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground"
+          >
+            Your wardrobe is empty — add your first piece and it shows up here.
+          </Link>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {items.slice(0, 4).map((i) => (
+              <ItemCard
+                key={i.id}
+                item={i}
+                onToggleFavorite={(it) => setFavorite.mutate({ id: it.id, favorite: !it.favorite })}
+                onDelete={(it) => removeItem.mutate(it.id)}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="mt-6">
         <h2 className="mb-3 text-lg font-semibold">Recently worn</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {outfits.map((o) => (
-            <div key={o.id} className="glass glass-hover hover:glass-hover-on rounded-3xl p-5">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Clock className="size-3.5" /> {o.date} · {o.place}
-              </div>
-              <h3 className="mt-2 text-base font-semibold">{o.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{o.pieces.join(" · ")}</p>
-            </div>
-          ))}
-        </div>
+        {outfits.length === 0 ? (
+          <p className="rounded-3xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+            No saved looks yet — save one from Try-On to see it on your 3D model here.
+          </p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {outfits.slice(0, 3).map((o) => {
+              const worn = items.filter((i) => (o.item_ids ?? []).includes(i.id));
+              return (
+                <div key={o.id} className="glass rounded-3xl p-4">
+                  <div className="h-48 rounded-2xl bg-secondary/60 py-3">
+                    <div className="flex h-full items-end justify-center">
+                      <Avatar3D profile={profile} garments={garmentsFrom(worn)} />
+                    </div>
+                  </div>
+                  <h3 className="mt-3 text-sm font-semibold">{o.title}</h3>
+                  <p className="text-xs text-muted-foreground">
+                    {[o.place, o.weather].filter(Boolean).join(" · ") || o.mood}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
     </AppShell>
   );
@@ -142,7 +172,7 @@ function RecommendationPanel({ picks, loading }: { picks: StylistPick[]; loading
           )}
           {!loading && picks.length === 0 && (
             <p className="text-xs text-muted-foreground">
-              Allow location to get weather- and trend-aware picks.
+              Add pieces and allow location to get weather- and trend-aware picks.
             </p>
           )}
           {picks.map((r) => (
@@ -155,20 +185,6 @@ function RecommendationPanel({ picks, loading }: { picks: StylistPick[]; loading
               <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{r.why}</p>
             </div>
           ))}
-        </div>
-      </div>
-
-      <div className="glass rounded-3xl p-5">
-        <h2 className="text-sm font-semibold">Ask your stylist</h2>
-        <p className="mt-2 text-xs text-muted-foreground">
-          “What should I wear for a date night?”
-        </p>
-        <div className="glass mt-4 flex items-center gap-2 rounded-full px-4 py-2.5">
-          <input
-            className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            placeholder="Type a question…"
-          />
-          <Sparkles className="size-4 text-primary" />
         </div>
       </div>
     </div>
