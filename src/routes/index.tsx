@@ -1,18 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sparkles, Shirt, Wand2, Plane, ScanFace, MessageCircle, ArrowRight } from "lucide-react";
+import { Sparkles, Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
 import heroAvatar from "@/assets/hero-avatar.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aurea — AI Digital Wardrobe & 3D Virtual Try-On" },
+      { title: "NIVIROBE — AI Digital Wardrobe & 3D Virtual Try-On" },
       {
         name: "description",
         content:
           "Digitize your wardrobe, build a 3D avatar, and get AI outfit recommendations based on weather, occasion and color theory.",
       },
-      { property: "og:title", content: "Aurea — AI Digital Wardrobe & 3D Virtual Try-On" },
+      { property: "og:title", content: "NIVIROBE — AI Digital Wardrobe & 3D Virtual Try-On" },
       {
         property: "og:description",
         content:
@@ -26,12 +26,11 @@ export const Route = createFileRoute("/")({
 });
 
 const features = [
-  { icon: ScanFace, title: "3D Avatar", body: "A 360° scan builds a realistic avatar — or go Privacy Mode with measurements only." },
-  { icon: Shirt, title: "Auto-Tagged Closet", body: "Upload a photo; AI removes the background and extracts color, fabric, pattern and fit." },
-  { icon: Wand2, title: "Styled by AI", body: "Outfits picked from clothes you already own, using weather, occasion and color theory." },
-  { icon: Plane, title: "Travel Packing", body: "Five days in Paris, 18°C and rain — your suitcase gets packed automatically." },
-  { icon: MessageCircle, title: "Chat Stylist", body: "“Does this shirt match these jeans?” Ask anything, get answers from your wardrobe." },
-  { icon: Sparkles, title: "Closet Analytics", body: "Cost per wear, unused pieces, color diversity and a live style score." },
+  { icon: ScanFace, title: "3D Avatar creation" },
+  { icon: Shirt, title: "Upload pic for closet" },
+  { icon: Wand2, title: "Styled by AI" },
+  { icon: Plane, title: "Travel packing" },
+  { icon: BarChart3, title: "Closet analytics" },
 ];
 
 function Landing() {
@@ -39,100 +38,90 @@ function Landing() {
     <div className="relative min-h-screen">
       <Aurora />
 
-      <header className="mx-auto flex max-w-7xl items-center justify-between p-5">
-        <div className="flex items-center gap-3">
-          <span className="cta flex size-9 items-center justify-center rounded-2xl">
-            <Sparkles className="size-4 text-primary-foreground" />
+      <header className="mx-auto flex max-w-7xl items-center justify-between p-4 md:p-5">
+        <div className="flex items-center gap-2.5">
+          <span className="cta flex size-8 items-center justify-center rounded-xl md:size-9 md:rounded-2xl">
+            <Sparkles className="size-3.5 text-primary-foreground md:size-4" />
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight">Aurea</span>
+          <span className="font-display text-base font-semibold tracking-tight md:text-lg">NIVIROBE</span>
         </div>
         <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
           <a href="#features" className="transition-colors hover:text-foreground">Features</a>
-          <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/auth" className="glass rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-primary">
+          <Link to="/auth" className="glass rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:text-primary md:px-4">
             Log in
           </Link>
           <Link
             to="/auth"
-            className="cta rounded-full px-4 py-2 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)]"
+            className="cta rounded-full px-3.5 py-2 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] md:px-4"
           >
             Sign up
           </Link>
-
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-8 lg:grid-cols-2 lg:pt-16">
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-6 md:gap-10 md:px-5 md:pb-16 md:pt-8 lg:grid-cols-2 lg:pt-16">
         <div className="animate-rise">
-          <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs text-muted-foreground">
-            <Sparkles className="size-3.5 text-primary" />
-            Gemini-powered fashion intelligence
-          </span>
-          <h1 className="text-gradient mt-5 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+          <h1 className="text-gradient mt-2 text-4xl font-semibold leading-[1.08] sm:text-5xl md:mt-5 md:text-6xl lg:text-7xl">
             Create Your Digital Wardrobe
           </h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:mt-5 md:text-base">
             Scan your clothes, build a lifelike 3D avatar, and let AI style every outfit — no more
             trying on a pile of clothes to find the one that works.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
             <Link
               to="/dashboard"
-              className="cta group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5"
+              className="cta group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:-translate-y-0.5 md:px-6 md:py-3.5"
             >
               Create your wardrobe
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link to="/try-on" className="glass inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-transform hover:-translate-y-0.5">
+            <Link to="/try-on" className="glass inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-transform hover:-translate-y-0.5 md:px-6 md:py-3.5">
               See virtual try-on
             </Link>
           </div>
-          <p className="mt-6 text-xs text-muted-foreground">
+          <p className="mt-4 text-[11px] text-muted-foreground md:mt-6 md:text-xs">
             Free to start · Email sign-up with verification
           </p>
-
         </div>
 
         <div className="relative animate-float">
-          <div className="overflow-hidden rounded-4xl border border-border bg-secondary/50">
+          <div className="overflow-hidden rounded-3xl border border-border bg-secondary/50 md:rounded-4xl">
             <img
               src={heroAvatar.url}
               alt="Avatar surrounded by floating garments"
               width={1200}
               height={1408}
-              className="w-full rounded-4xl object-cover"
+              className="w-full rounded-3xl object-cover md:rounded-4xl"
             />
           </div>
-          <div className="absolute -left-4 bottom-10 hidden w-52 rounded-3xl border border-border bg-card p-4 sm:block">
-            <p className="text-xs text-muted-foreground">Today&apos;s pick · 94% match</p>
-            <p className="mt-1 text-sm font-medium">Tank + Cream Trousers + White Sneakers</p>
+          <div className="absolute -left-2 bottom-8 hidden w-48 rounded-2xl border border-border bg-card p-3 sm:block md:-left-4 md:bottom-10 md:w-52 md:rounded-3xl md:p-4">
+            <p className="text-[11px] text-muted-foreground md:text-xs">Today&apos;s pick · 94% match</p>
+            <p className="mt-1 text-xs font-medium md:text-sm">Tank + Cream Trousers + White Sneakers</p>
           </div>
         </div>
-
       </section>
 
-      <section id="features" className="mx-auto max-w-7xl px-5 py-16">
-        <h2 className="max-w-xl text-3xl font-semibold sm:text-4xl">
+      <section id="features" className="mx-auto max-w-7xl px-4 py-12 md:px-5 md:py-16">
+        <h2 className="max-w-xl text-2xl font-semibold sm:text-3xl md:text-4xl">
           Everything your closet has been missing
         </h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-10 md:gap-4">
           {features.map((f) => (
-            <div key={f.title} className="glass glass-hover hover:glass-hover-on rounded-3xl p-6">
-              <span className="cta mb-4 flex size-11 items-center justify-center rounded-2xl">
-                <f.icon className="size-5 text-primary-foreground" />
+            <div key={f.title} className="glass glass-hover hover:glass-hover-on flex items-center gap-3 rounded-2xl p-4 md:rounded-3xl md:p-5">
+              <span className="cta flex size-9 shrink-0 items-center justify-center rounded-xl md:size-10 md:rounded-2xl">
+                <f.icon className="size-4 text-primary-foreground md:size-[18px]" />
               </span>
-              <h3 className="text-base font-semibold">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+              <h3 className="text-sm font-semibold md:text-base">{f.title}</h3>
             </div>
           ))}
         </div>
       </section>
 
-
-      <footer className="mx-auto max-w-7xl px-5 pb-10 text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Aurea · Your intelligent fashion companion
+      <footer className="mx-auto max-w-7xl px-4 pb-8 text-xs text-muted-foreground md:px-5 md:pb-10 md:text-sm">
+        © {new Date().getFullYear()} NIVIROBE · Your intelligent fashion companion
       </footer>
     </div>
   );
