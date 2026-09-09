@@ -84,7 +84,7 @@ function Dashboard() {
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
             {weather
               ? `Feels like ${weather.feelsLikeC}°C, humidity ${weather.humidity}%, wind ${weather.windKph} km/h. ${brief?.picks[0]?.why ?? ""}`
-              : "Allow location access and Aurea will match today's weather and local trends to your wardrobe."}
+              : "Allow location access and NIVIROBE will match today's weather and local trends to your wardrobe."}
           </p>
           <Link to="/try-on" className="cta mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground">
             Try it on <ArrowRight className="size-4" />
