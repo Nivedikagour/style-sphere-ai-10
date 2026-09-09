@@ -10,9 +10,9 @@ import { useLiveWeather } from "@/hooks/useLiveWeather";
 export const Route = createFileRoute("/_authenticated/try-on")({
   head: () => ({
     meta: [
-      { title: "Virtual Try-On — Aurea AI" },
+      { title: "Virtual Try-On — NIVIROBE AI" },
       { name: "description", content: "Dress your own 3D model, swap pieces and save the looks that work." },
-      { property: "og:title", content: "Virtual Try-On — Aurea AI" },
+      { property: "og:title", content: "Virtual Try-On — NIVIROBE AI" },
       { property: "og:description", content: "Dress your 3D avatar and save outfits without trying anything on." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

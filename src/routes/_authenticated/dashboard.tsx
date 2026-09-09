@@ -10,9 +10,9 @@ import type { StylistPick } from "@/lib/stylist.functions";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Wardrobe Dashboard — Aurea AI" },
+      { title: "Wardrobe Dashboard — NIVIROBE AI" },
       { name: "description", content: "Your closet at a glance: totals, recently added pieces, weather-aware picks and today's AI fashion tip." },
-      { property: "og:title", content: "Wardrobe Dashboard — Aurea AI" },
+      { property: "og:title", content: "Wardrobe Dashboard — NIVIROBE AI" },
       { property: "og:description", content: "Totals, recently added pieces, weather-aware picks and daily AI styling tips." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
