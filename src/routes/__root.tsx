@@ -79,12 +79,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aurea — AI Digital Wardrobe" },
+      { title: "NIVIROBE — AI Digital Wardrobe" },
       {
         name: "description",
         content: "Digitize your closet, build a 3D avatar and get AI outfit recommendations.",
       },
-      { property: "og:title", content: "Aurea — AI Digital Wardrobe" },
+      { property: "og:title", content: "NIVIROBE — AI Digital Wardrobe" },
       {
         property: "og:description",
         content: "Digitize your closet, build a 3D avatar and get AI outfit recommendations.",

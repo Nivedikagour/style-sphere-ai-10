@@ -18,16 +18,16 @@ import { saveConsent, getConsent, requestLocation, type ConsentRecord } from "@/
 export const Route = createFileRoute("/_authenticated/consent")({
   head: () => ({
     meta: [
-      { title: "Privacy & Location — Aurea AI" },
+      { title: "Privacy & Location — NIVIROBE AI" },
       {
         name: "description",
         content:
-          "Review how Aurea uses your wardrobe data and choose whether to share your location for weather-aware outfit picks.",
+          "Review how NIVIROBE uses your wardrobe data and choose whether to share your location for weather-aware outfit picks.",
       },
-      { property: "og:title", content: "Privacy & Location — Aurea AI" },
+      { property: "og:title", content: "Privacy & Location — NIVIROBE AI" },
       {
         property: "og:description",
-        content: "Consent and location preferences for your Aurea digital wardrobe.",
+        content: "Consent and location preferences for your NIVIROBE digital wardrobe.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -120,7 +120,7 @@ function ConsentScreen() {
           <span className="cta flex size-9 items-center justify-center rounded-2xl">
             <Sparkles className="size-4 text-primary-foreground" />
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight">Aurea</span>
+          <span className="font-display text-lg font-semibold tracking-tight">NIVIROBE</span>
         </div>
 
         <div>

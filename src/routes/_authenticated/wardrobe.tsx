@@ -12,9 +12,9 @@ import { uploadToWardrobe } from "@/lib/wardrobe.api";
 export const Route = createFileRoute("/_authenticated/wardrobe")({
   head: () => ({
     meta: [
-      { title: "My Wardrobe — Aurea AI" },
+      { title: "My Wardrobe — NIVIROBE AI" },
       { name: "description", content: "Every piece you own, tagged with color, season and wear count." },
-      { property: "og:title", content: "My Wardrobe — Aurea AI" },
+      { property: "og:title", content: "My Wardrobe — NIVIROBE AI" },
       { property: "og:description", content: "Browse your digitized closet by category, season and color." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

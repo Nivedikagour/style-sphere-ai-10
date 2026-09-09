@@ -10,9 +10,9 @@ import type { StylistPick } from "@/lib/stylist.functions";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Wardrobe Dashboard — Aurea AI" },
+      { title: "Wardrobe Dashboard — NIVIROBE AI" },
       { name: "description", content: "Your closet at a glance: totals, recently added pieces, weather-aware picks and today's AI fashion tip." },
-      { property: "og:title", content: "Wardrobe Dashboard — Aurea AI" },
+      { property: "og:title", content: "Wardrobe Dashboard — NIVIROBE AI" },
       { property: "og:description", content: "Totals, recently added pieces, weather-aware picks and daily AI styling tips." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -84,7 +84,7 @@ function Dashboard() {
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
             {weather
               ? `Feels like ${weather.feelsLikeC}°C, humidity ${weather.humidity}%, wind ${weather.windKph} km/h. ${brief?.picks[0]?.why ?? ""}`
-              : "Allow location access and Aurea will match today's weather and local trends to your wardrobe."}
+              : "Allow location access and NIVIROBE will match today's weather and local trends to your wardrobe."}
           </p>
           <Link to="/try-on" className="cta mt-5 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground">
             Try it on <ArrowRight className="size-4" />

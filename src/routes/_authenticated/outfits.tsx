@@ -7,9 +7,9 @@ import { useItems, useOutfits, useProfile, useWardrobeMutations } from "@/hooks/
 export const Route = createFileRoute("/_authenticated/outfits")({
   head: () => ({
     meta: [
-      { title: "Outfit History — Aurea AI" },
+      { title: "Outfit History — NIVIROBE AI" },
       { name: "description", content: "Every saved look shown on your own 3D model, with date, place, weather and mood." },
-      { property: "og:title", content: "Outfit History — Aurea AI" },
+      { property: "og:title", content: "Outfit History — NIVIROBE AI" },
       { property: "og:description", content: "Your outfit timeline, rendered on your 3D avatar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

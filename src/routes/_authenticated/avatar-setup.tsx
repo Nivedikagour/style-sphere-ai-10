@@ -18,13 +18,13 @@ import { saveProfile, uploadToWardrobe } from "@/lib/wardrobe.api";
 export const Route = createFileRoute("/_authenticated/avatar-setup")({
   head: () => ({
     meta: [
-      { title: "Build Your Avatar — Aurea AI" },
+      { title: "Build Your Avatar — NIVIROBE AI" },
       {
         name: "description",
         content:
-          "Record a quick 360° video or describe your measurements — Aurea builds your 3D avatar either way.",
+          "Record a quick 360° video or describe your measurements — NIVIROBE builds your 3D avatar either way.",
       },
-      { property: "og:title", content: "Build Your Avatar — Aurea AI" },
+      { property: "og:title", content: "Build Your Avatar — NIVIROBE AI" },
       {
         property: "og:description",
         content: "Choose a 360° video scan or Privacy Mode measurements to generate your 3D model.",
@@ -49,7 +49,7 @@ function AvatarSetup() {
           <span className="cta flex size-9 items-center justify-center rounded-2xl">
             <Sparkles className="size-4 text-primary-foreground" />
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight">Aurea</span>
+          <span className="font-display text-lg font-semibold tracking-tight">NIVIROBE</span>
         </Link>
 
         {mode === null && <ModeChooser onPick={setMode} />}

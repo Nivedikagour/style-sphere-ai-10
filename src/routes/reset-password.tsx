@@ -8,10 +8,10 @@ import { supabase } from "@/lib/supabase";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Set a new password — Aurea" },
-      { name: "description", content: "Choose a new password for your Aurea wardrobe account." },
-      { property: "og:title", content: "Set a new password — Aurea" },
-      { property: "og:description", content: "Securely update your Aurea account password." },
+      { title: "Set a new password — NIVIROBE" },
+      { name: "description", content: "Choose a new password for your NIVIROBE wardrobe account." },
+      { property: "og:title", content: "Set a new password — NIVIROBE" },
+      { property: "og:description", content: "Securely update your NIVIROBE account password." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
