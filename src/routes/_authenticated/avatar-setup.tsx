@@ -49,7 +49,7 @@ function AvatarSetup() {
           <span className="cta flex size-9 items-center justify-center rounded-2xl">
             <Sparkles className="size-4 text-primary-foreground" />
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight">Aurea</span>
+          <span className="font-display text-lg font-semibold tracking-tight">NIVIROBE</span>
         </Link>
 
         {mode === null && <ModeChooser onPick={setMode} />}

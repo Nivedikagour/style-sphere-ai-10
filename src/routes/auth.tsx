@@ -9,12 +9,12 @@ import { useAuth } from "@/hooks/useAuth";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — Aurea AI Wardrobe" },
+      { title: "Sign in — NIVIROBE AI Wardrobe" },
       {
         name: "description",
-        content: "Create your Aurea account to digitize your wardrobe and build your 3D avatar.",
+        content: "Create your NIVIROBE account to digitize your wardrobe and build your 3D avatar.",
       },
-      { property: "og:title", content: "Sign in — Aurea AI Wardrobe" },
+      { property: "og:title", content: "Sign in — NIVIROBE AI Wardrobe" },
       {
         property: "og:description",
         content: "Log in or sign up to access your AI-powered digital closet.",
@@ -262,7 +262,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <span className="cta flex size-9 items-center justify-center rounded-2xl">
             <Sparkles className="size-4 text-primary-foreground" />
           </span>
-          <span className="font-display text-base font-semibold tracking-tight">Aurea</span>
+          <span className="font-display text-base font-semibold tracking-tight">NIVIROBE</span>
         </Link>
         {children}
       </div>

@@ -51,7 +51,7 @@ export function AppShell({
             <span className="cta flex size-9 items-center justify-center rounded-2xl">
               <Sparkles className="size-4 text-primary-foreground" />
             </span>
-            <span className="font-display text-base font-semibold tracking-tight">Aurea</span>
+            <span className="font-display text-base font-semibold tracking-tight">NIVIROBE</span>
           </Link>
           <nav className="flex flex-1 flex-col gap-1">
             {nav.map((n) => (
