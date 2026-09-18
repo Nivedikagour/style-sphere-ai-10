@@ -78,8 +78,8 @@ function Landing() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-6 md:gap-10 md:px-5 md:pb-16 md:pt-8 lg:grid-cols-2 lg:pt-16">
         <div className="animate-rise">
-          <h1 className="text-gradient mt-2 text-4xl font-semibold leading-[1.08] sm:text-5xl md:mt-5 md:text-6xl lg:text-7xl">
-            Create Your Digital Wardrobe
+          <h1 className="text-gradient mt-2 font-serif text-5xl font-semibold leading-[1.05] sm:text-6xl md:mt-5 md:text-7xl lg:text-8xl">
+            Style for every you
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:mt-5 md:text-base">
             Scan your clothes and build a lifelike 3D avatar — no more trying on a pile of clothes
@@ -120,7 +120,7 @@ function Landing() {
       </section>
 
       <section id="features" className="mx-auto max-w-7xl px-4 py-12 md:px-5 md:py-16">
-        <h2 className="max-w-xl text-2xl font-semibold sm:text-3xl md:text-4xl">
+        <h2 className="max-w-xl font-serif text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
           Everything your closet has been missing
         </h2>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 md:mt-10 md:gap-4">
