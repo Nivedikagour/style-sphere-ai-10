@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sparkles, Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
+import { Hanger, Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
-import heroAvatar from "@/assets/hero-avatar.jpg.asset.json";
+import wardrobeShowcase from "@/assets/nivirobe-wardrobe-showcase.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,7 +41,7 @@ function Landing() {
       <header className="mx-auto flex max-w-7xl items-center justify-between p-4 md:p-5">
         <div className="flex items-center gap-2.5">
           <span className="cta flex size-8 items-center justify-center rounded-xl md:size-9 md:rounded-2xl">
-            <Sparkles className="size-3.5 text-primary-foreground md:size-4" />
+            <Hanger className="size-4 text-primary-foreground md:size-[18px]" />
           </span>
           <span className="font-display text-base font-semibold tracking-tight md:text-lg">NIVIROBE</span>
         </div>
@@ -67,8 +67,8 @@ function Landing() {
             Create Your Digital Wardrobe
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:mt-5 md:text-base">
-            Scan your clothes, build a lifelike 3D avatar, and let AI style every outfit — no more
-            trying on a pile of clothes to find the one that works.
+            Scan your clothes and build a lifelike 3D avatar — no more trying on a pile of clothes
+            to find the one that works.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
             <Link
@@ -90,10 +90,10 @@ function Landing() {
         <div className="relative animate-float">
           <div className="overflow-hidden rounded-3xl border border-border bg-secondary/50 md:rounded-4xl">
             <img
-              src={heroAvatar.url}
-              alt="Avatar surrounded by floating garments"
-              width={1200}
-              height={1408}
+              src={wardrobeShowcase.url}
+              alt="Digital wardrobe with an avatar and organized clothing"
+              width={730}
+              height={625}
               className="w-full rounded-3xl object-cover md:rounded-4xl"
             />
           </div>
