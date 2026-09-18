@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Hanger, Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
+import { Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
 import wardrobeShowcase from "@/assets/nivirobe-wardrobe-showcase.png.asset.json";
 
@@ -33,6 +33,21 @@ const features = [
   { icon: BarChart3, title: "Closet analytics" },
 ];
 
+function HangerMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 md:size-[18px]">
+      <path
+        d="M12 7.2c0-1.4 1.1-2.5 2.5-2.5S17 5.8 17 7.2c0 1.1-.7 1.9-1.7 2.3L20.5 14c1.1.9.4 2.7-1 2.7h-15c-1.4 0-2.1-1.8-1-2.7l7-5.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Landing() {
   return (
     <div className="relative min-h-screen">
@@ -41,7 +56,7 @@ function Landing() {
       <header className="mx-auto flex max-w-7xl items-center justify-between p-4 md:p-5">
         <div className="flex items-center gap-2.5">
           <span className="cta flex size-8 items-center justify-center rounded-xl md:size-9 md:rounded-2xl">
-            <Hanger className="size-4 text-primary-foreground md:size-[18px]" />
+            <HangerMark />
           </span>
           <span className="font-display text-base font-semibold tracking-tight md:text-lg">NIVIROBE</span>
         </div>
