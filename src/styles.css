@@ -18,7 +18,6 @@
   --radius-3xl: calc(var(--radius) + 20px);
   --radius-4xl: calc(var(--radius) + 28px);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

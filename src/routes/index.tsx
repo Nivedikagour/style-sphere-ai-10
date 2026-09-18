@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
 import wardrobeShowcase from "@/assets/nivirobe-wardrobe-showcase.png.asset.json";
-import menswearShowcase from "@/assets/nivirobe-menswear.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,8 +78,8 @@ function Landing() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-6 md:gap-10 md:px-5 md:pb-16 md:pt-8 lg:grid-cols-2 lg:pt-16">
         <div className="animate-rise">
-          <h1 className="text-gradient mt-2 font-editorial text-5xl font-semibold leading-[0.95] sm:text-6xl md:mt-5 md:text-7xl lg:text-8xl">
-            Style for every you
+          <h1 className="text-gradient mt-2 text-4xl font-semibold leading-[1.08] sm:text-5xl md:mt-5 md:text-6xl lg:text-7xl">
+            Create Your Digital Wardrobe
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:mt-5 md:text-base">
             Scan your clothes and build a lifelike 3D avatar — no more trying on a pile of clothes
@@ -104,20 +103,13 @@ function Landing() {
         </div>
 
         <div className="relative animate-float">
-          <div className="grid h-[360px] grid-cols-[1.3fr_0.7fr] gap-2 overflow-hidden rounded-3xl border border-border bg-secondary/50 p-2 sm:h-[430px] md:h-[520px] md:rounded-4xl">
+          <div className="overflow-hidden rounded-3xl border border-border bg-secondary/50 md:rounded-4xl">
             <img
               src={wardrobeShowcase.url}
-              alt="Digital wardrobe with a female avatar and organized clothing"
+              alt="Digital wardrobe with an avatar and organized clothing"
               width={730}
               height={625}
-              className="h-full w-full rounded-2xl object-cover object-center md:rounded-3xl"
-            />
-            <img
-              src={menswearShowcase.url}
-              alt="Man wearing an olive overshirt and cream trousers"
-              width={340}
-              height={748}
-              className="h-full w-full rounded-2xl object-cover object-center md:rounded-3xl"
+              className="w-full rounded-3xl object-cover md:rounded-4xl"
             />
           </div>
           <div className="absolute -left-2 bottom-8 hidden w-48 rounded-2xl border border-border bg-card p-3 sm:block md:-left-4 md:bottom-10 md:w-52 md:rounded-3xl md:p-4">
