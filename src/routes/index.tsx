@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sparkles, Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
+import { Shirt, Wand2, Plane, ScanFace, BarChart3, ArrowRight } from "lucide-react";
 import { Aurora } from "@/components/Aurora";
-import heroAvatar from "@/assets/hero-avatar.jpg.asset.json";
+import wardrobeShowcase from "@/assets/nivirobe-wardrobe-showcase.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,6 +33,21 @@ const features = [
   { icon: BarChart3, title: "Closet analytics" },
 ];
 
+function HangerMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 md:size-[18px]">
+      <path
+        d="M12 7.2c0-1.4 1.1-2.5 2.5-2.5S17 5.8 17 7.2c0 1.1-.7 1.9-1.7 2.3L20.5 14c1.1.9.4 2.7-1 2.7h-15c-1.4 0-2.1-1.8-1-2.7l7-5.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function Landing() {
   return (
     <div className="relative min-h-screen">
@@ -41,7 +56,7 @@ function Landing() {
       <header className="mx-auto flex max-w-7xl items-center justify-between p-4 md:p-5">
         <div className="flex items-center gap-2.5">
           <span className="cta flex size-8 items-center justify-center rounded-xl md:size-9 md:rounded-2xl">
-            <Sparkles className="size-3.5 text-primary-foreground md:size-4" />
+            <HangerMark />
           </span>
           <span className="font-display text-base font-semibold tracking-tight md:text-lg">NIVIROBE</span>
         </div>
@@ -67,8 +82,8 @@ function Landing() {
             Create Your Digital Wardrobe
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:mt-5 md:text-base">
-            Scan your clothes, build a lifelike 3D avatar, and let AI style every outfit — no more
-            trying on a pile of clothes to find the one that works.
+            Scan your clothes and build a lifelike 3D avatar — no more trying on a pile of clothes
+            to find the one that works.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
             <Link
@@ -90,10 +105,10 @@ function Landing() {
         <div className="relative animate-float">
           <div className="overflow-hidden rounded-3xl border border-border bg-secondary/50 md:rounded-4xl">
             <img
-              src={heroAvatar.url}
-              alt="Avatar surrounded by floating garments"
-              width={1200}
-              height={1408}
+              src={wardrobeShowcase.url}
+              alt="Digital wardrobe with an avatar and organized clothing"
+              width={730}
+              height={625}
               className="w-full rounded-3xl object-cover md:rounded-4xl"
             />
           </div>
