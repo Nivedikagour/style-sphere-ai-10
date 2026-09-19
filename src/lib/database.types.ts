@@ -14,6 +14,12 @@ export type ProfileRow = {
   shoulder_cm: number | null;
   body_shape: string | null;
   skin_tone: string | null;
+  face_shape: string | null;
+  eye_shape: string | null;
+  eye_color: string | null;
+  hair_style: string | null;
+  hair_color: string | null;
+  facial_features: string | null;
   gender: string | null;
   style_prefs: string[] | null;
   avoid_colors: string[] | null;

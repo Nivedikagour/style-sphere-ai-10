@@ -16,6 +16,12 @@ create table if not exists public.profiles (
   shoulder_cm numeric,
   body_shape text,
   skin_tone text,
+  face_shape text,
+  eye_shape text,
+  eye_color text,
+  hair_style text,
+  hair_color text,
+  facial_features text,
   gender text,
   style_prefs text[] default '{}',
   avoid_colors text[] default '{}',
@@ -23,6 +29,13 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.profiles add column if not exists face_shape text;
+alter table public.profiles add column if not exists eye_shape text;
+alter table public.profiles add column if not exists eye_color text;
+alter table public.profiles add column if not exists hair_style text;
+alter table public.profiles add column if not exists hair_color text;
+alter table public.profiles add column if not exists facial_features text;
 
 grant select, insert, update, delete on public.profiles to authenticated;
 grant all on public.profiles to service_role;

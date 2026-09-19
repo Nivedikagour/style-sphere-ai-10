@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Sparkles, Mail, Loader2, ArrowLeft, RefreshCw } from "lucide-react";
+import { Sparkles, Mail, Loader2, ArrowLeft, RefreshCw, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
@@ -40,6 +40,7 @@ function AuthPage() {
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<"verify" | "reset" | null>(null);
@@ -199,15 +200,26 @@ function AuthPage() {
         </Field>
         {mode !== "forgot" && (
           <Field label="Password">
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 6 characters"
-              className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            />
+            <div className="flex items-center gap-2">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                minLength={6}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="At least 6 characters"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                title={showPassword ? "Hide password" : "Show password"}
+                className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
+            </div>
           </Field>
         )}
 
