@@ -66,15 +66,15 @@ function ModeChooser({ onPick }: { onPick: (m: Mode) => void }) {
       id: "video" as const,
       icon: Video,
       title: "Record a video of me",
-      body: "A slow 360° turn, 10–15 seconds. Highest accuracy — we map your real proportions, posture and skin tone.",
-      points: ["Photorealistic avatar", "Exact fit prediction", "Deleted after processing"],
+      body: "A slow 360° turn, 10–15 seconds. This gives NIVIROBE the clearest reference for your proportions, posture and visible features.",
+      points: ["Best likeness reference", "Natural proportions", "Private upload"],
     },
     {
       id: "describe" as const,
       icon: Ruler,
       title: "Let me describe myself",
-      body: "Privacy Mode. Enter height, measurements and body shape — we generate a generic-face avatar with your real proportions.",
-      points: ["No camera needed", "Generic face", "Takes 60 seconds"],
+      body: "Privacy Mode. Add measurements plus facial and hair details to create a personalized fashion avatar without a camera.",
+      points: ["No camera needed", "Adjustable facial details", "Takes about 2 minutes"],
     },
   ];
 
@@ -168,7 +168,7 @@ function VideoScan({ onBack }: { onBack: () => void }) {
   return (
     <div className="animate-rise">
       <BackButton onBack={onBack} />
-      <div className="glass mt-6 rounded-4xl p-8">
+      <div className="glass mt-6 rounded-4xl p-5 sm:p-8">
         <h1 className="font-display text-3xl font-semibold">Record your 360° scan</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
           Stand 2m from the camera in fitted clothing, then turn slowly for a full rotation.
@@ -205,7 +205,7 @@ function VideoScan({ onBack }: { onBack: () => void }) {
 
         <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
           <ShieldCheck className="size-4 text-primary" />
-          Your video is processed to build the avatar, then permanently deleted.
+          Your scan is stored privately as your avatar reference. You can replace it later.
         </p>
 
         <button
@@ -222,6 +222,11 @@ function VideoScan({ onBack }: { onBack: () => void }) {
 
 const shapes = ["Hourglass", "Rectangle", "Pear", "Inverted triangle", "Oval", "Athletic"];
 const skinTones = ["Fair", "Light", "Medium", "Olive", "Tan", "Deep"];
+const faceShapes = ["Oval", "Round", "Heart", "Square", "Long"];
+const eyeShapes = ["Almond", "Round", "Hooded", "Upturned"];
+const eyeColors = ["Brown", "Dark brown", "Hazel", "Green", "Blue", "Grey"];
+const hairStyles = ["Short", "Wavy", "Curly", "Straight", "Bun", "Braids", "Bald"];
+const hairColors = ["Black", "Dark brown", "Brown", "Auburn", "Blonde", "Grey"];
 
 const measureFields = [
   { key: "height_cm", label: "Height", ph: "175 cm" },
@@ -237,6 +242,12 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
   const { user } = useAuth();
   const [shape, setShape] = useState(shapes[0]);
   const [tone, setTone] = useState(skinTones[2]);
+  const [faceShape, setFaceShape] = useState(faceShapes[0]);
+  const [eyeShape, setEyeShape] = useState(eyeShapes[0]);
+  const [eyeColor, setEyeColor] = useState(eyeColors[0]);
+  const [hairStyle, setHairStyle] = useState(hairStyles[0]);
+  const [hairColor, setHairColor] = useState(hairColors[0]);
+  const [facialFeatures, setFacialFeatures] = useState("");
   const [busy, setBusy] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
 
@@ -253,6 +264,12 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
         avatar_mode: "describe",
         body_shape: shape,
         skin_tone: tone,
+        face_shape: faceShape,
+        eye_shape: eyeShape,
+        eye_color: eyeColor,
+        hair_style: hairStyle,
+        hair_color: hairColor,
+        facial_features: facialFeatures.trim() || null,
         onboarded: true,
         ...numbers,
       });
@@ -269,10 +286,10 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
   return (
     <div className="animate-rise">
       <BackButton onBack={onBack} />
-      <div className="glass mt-6 rounded-4xl p-8">
-        <h1 className="font-display text-3xl font-semibold">Describe your body</h1>
+      <div className="glass mt-6 rounded-4xl p-5 sm:p-8">
+        <h1 className="font-display text-3xl font-semibold">Describe yourself</h1>
         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Privacy Mode keeps your face generic. Estimates are fine — you can refine them later.
+          Add your proportions and visible features. Estimates are fine — you can refine them later.
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -307,6 +324,27 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
           ))}
         </div>
 
+        <div className="mt-8 border-t border-border pt-7">
+          <h2 className="font-display text-xl font-semibold">Face and hair</h2>
+          <p className="mt-1 text-xs text-muted-foreground">These choices shape your avatar&apos;s visible likeness.</p>
+          <ChoiceGroup label="Face shape" values={faceShapes} selected={faceShape} onSelect={setFaceShape} />
+          <ChoiceGroup label="Eye shape" values={eyeShapes} selected={eyeShape} onSelect={setEyeShape} />
+          <ChoiceGroup label="Eye color" values={eyeColors} selected={eyeColor} onSelect={setEyeColor} />
+          <ChoiceGroup label="Hair style" values={hairStyles} selected={hairStyle} onSelect={setHairStyle} />
+          <ChoiceGroup label="Hair color" values={hairColors} selected={hairColor} onSelect={setHairColor} />
+          <label className="mt-6 block">
+            <span className="text-xs text-muted-foreground">Distinctive facial details</span>
+            <textarea
+              value={facialFeatures}
+              onChange={(event) => setFacialFeatures(event.target.value)}
+              maxLength={180}
+              rows={3}
+              placeholder="For example: soft jawline, full brows, small nose, beauty mark near left cheek"
+              className="mt-2 w-full resize-none rounded-2xl border border-border bg-background/70 px-4 py-3 text-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+            />
+          </label>
+        </div>
+
         <p className="mt-6 text-xs text-muted-foreground">Skin tone</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {skinTones.map((s) => (
@@ -331,6 +369,38 @@ function DescribeBody({ onBack }: { onBack: () => void }) {
         >
           Generate my avatar <ArrowRight className="size-4" />
         </button>
+      </div>
+    </div>
+  );
+}
+
+function ChoiceGroup({
+  label,
+  values,
+  selected,
+  onSelect,
+}: {
+  label: string;
+  values: string[];
+  selected: string;
+  onSelect: (value: string) => void;
+}) {
+  return (
+    <div className="mt-5">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {values.map((value) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => onSelect(value)}
+            className={`rounded-full px-3.5 py-2 text-xs transition-colors ${
+              selected === value ? "cta text-primary-foreground" : "border border-border bg-background/60 text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {value}
+          </button>
+        ))}
       </div>
     </div>
   );
