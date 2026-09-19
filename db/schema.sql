@@ -30,6 +30,13 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+alter table public.profiles add column if not exists face_shape text;
+alter table public.profiles add column if not exists eye_shape text;
+alter table public.profiles add column if not exists eye_color text;
+alter table public.profiles add column if not exists hair_style text;
+alter table public.profiles add column if not exists hair_color text;
+alter table public.profiles add column if not exists facial_features text;
+
 grant select, insert, update, delete on public.profiles to authenticated;
 grant all on public.profiles to service_role;
 alter table public.profiles enable row level security;

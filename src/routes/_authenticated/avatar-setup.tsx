@@ -67,7 +67,7 @@ function ModeChooser({ onPick }: { onPick: (m: Mode) => void }) {
       icon: Video,
       title: "Record a video of me",
       body: "A slow 360° turn, 10–15 seconds. This gives NIVIROBE the clearest reference for your proportions, posture and visible features.",
-      points: ["Best likeness reference", "Natural proportions", "Private upload"],
+      points: ["Best likeness reference", "Natural proportions", "Replace anytime"],
     },
     {
       id: "describe" as const,
@@ -205,7 +205,7 @@ function VideoScan({ onBack }: { onBack: () => void }) {
 
         <p className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
           <ShieldCheck className="size-4 text-primary" />
-          Your scan is stored privately as your avatar reference. You can replace it later.
+          Your scan is saved as your avatar reference. You can replace it later.
         </p>
 
         <button
