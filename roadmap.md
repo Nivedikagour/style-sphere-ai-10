@@ -1,0 +1,4 @@
+- [x] Add show/hide password controls to sign-in, sign-up, and reset.
+- [x] Add facial and hair personalization to avatar setup.
+- [x] Refine the fashion avatar across Try-On and saved looks.
+- [x] Verify the password interaction and check live errors.
