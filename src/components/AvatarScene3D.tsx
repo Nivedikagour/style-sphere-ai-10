@@ -1,7 +1,6 @@
 import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Html, Lightformer, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
-import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import type { Garments } from "./Avatar3D";
 import type { ProfileRow } from "@/lib/database.types";
@@ -20,25 +19,23 @@ function Loader() {
 function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; garments: Garments }) {
   const group = useRef<THREE.Group>(null);
   const { scene } = useGLTF("/models/nivirobe-avatar.glb");
-  const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const heightScale = profile?.height_cm ? Math.min(1.08, Math.max(0.92, profile.height_cm / 172)) : 1;
 
   const fit = useMemo(() => {
-    const box = new THREE.Box3().setFromObject(clone);
-    const size = box.getSize(new THREE.Vector3());
+    scene.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(scene);
     const center = box.getCenter(new THREE.Vector3());
-    const scale = (2.85 * heightScale) / (size.y || 1);
-    clone.traverse((object) => {
+    scene.traverse((object) => {
       if (object instanceof THREE.Mesh) {
         object.castShadow = true;
         object.receiveShadow = true;
       }
     });
     return {
-      scale,
-      position: [-center.x * scale, -box.min.y * scale, -center.z * scale] as [number, number, number],
+      scale: heightScale,
+      position: [-center.x * heightScale, -box.min.y * heightScale, -center.z * heightScale] as [number, number, number],
     };
-  }, [clone, heightScale]);
+  }, [scene, heightScale]);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
@@ -49,7 +46,7 @@ function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; gar
 
   return (
     <group ref={group} position={[0, -1.42, 0]}>
-      <primitive object={clone} scale={fit.scale} position={fit.position} />
+      <primitive object={scene} scale={fit.scale} position={fit.position} />
       {accent && (
         <mesh position={[0, 1.66, 0.03]} scale={[0.44, 0.54, 0.27]} castShadow>
           <capsuleGeometry args={[0.38, 0.68, 8, 20]} />
