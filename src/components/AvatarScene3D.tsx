@@ -1,6 +1,6 @@
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Html, Lightformer, OrbitControls, useAnimations, useGLTF, useProgress } from "@react-three/drei";
+import { Environment, Html, Lightformer, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
 import type { Garments } from "./Avatar3D";
@@ -19,9 +19,8 @@ function Loader() {
 
 function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; garments: Garments }) {
   const group = useRef<THREE.Group>(null);
-  const { scene, animations } = useGLTF("/models/nivirobe-avatar.glb");
+  const { scene } = useGLTF("/models/nivirobe-avatar.glb");
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
-  const { actions, names } = useAnimations(animations, group);
   const heightScale = profile?.height_cm ? Math.min(1.08, Math.max(0.92, profile.height_cm / 172)) : 1;
 
   const fit = useMemo(() => {
@@ -41,15 +40,6 @@ function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; gar
     };
   }, [clone, heightScale]);
 
-  useEffect(() => {
-    const idleName = names.find((name) => name.toLowerCase().includes("idle")) ?? names[0];
-    const idle = idleName ? actions[idleName] : undefined;
-    idle?.reset().fadeIn(0.35).play();
-    return () => {
-      idle?.fadeOut(0.2);
-    };
-  }, [actions, names]);
-
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
     if (group.current) group.current.rotation.y += delta * 0.08;
@@ -59,9 +49,7 @@ function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; gar
 
   return (
     <group ref={group} position={[0, -1.42, 0]}>
-      <group scale={fit.scale} position={fit.position}>
-        <primitive object={clone} />
-      </group>
+      <primitive object={clone} scale={fit.scale} position={fit.position} />
       {accent && (
         <mesh position={[0, 1.66, 0.03]} scale={[0.44, 0.54, 0.27]} castShadow>
           <capsuleGeometry args={[0.38, 0.68, 8, 20]} />
