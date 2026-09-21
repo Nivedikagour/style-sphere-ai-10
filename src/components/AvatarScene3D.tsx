@@ -24,20 +24,21 @@ function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; gar
   const { actions, names } = useAnimations(animations, group);
   const heightScale = profile?.height_cm ? Math.min(1.08, Math.max(0.92, profile.height_cm / 172)) : 1;
 
-  const normalized = useMemo(() => {
+  const fit = useMemo(() => {
     const box = new THREE.Box3().setFromObject(clone);
     const size = box.getSize(new THREE.Vector3());
-    clone.scale.setScalar((2.85 * heightScale) / (size.y || 1));
-    const scaled = new THREE.Box3().setFromObject(clone);
-    const center = scaled.getCenter(new THREE.Vector3());
-    clone.position.set(-center.x, -scaled.min.y, -center.z);
+    const center = box.getCenter(new THREE.Vector3());
+    const scale = (2.85 * heightScale) / (size.y || 1);
     clone.traverse((object) => {
       if (object instanceof THREE.Mesh) {
         object.castShadow = true;
         object.receiveShadow = true;
       }
     });
-    return clone;
+    return {
+      scale,
+      position: [-center.x * scale, -box.min.y * scale, -center.z * scale] as [number, number, number],
+    };
   }, [clone, heightScale]);
 
   useEffect(() => {
@@ -58,7 +59,9 @@ function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; gar
 
   return (
     <group ref={group} position={[0, -1.42, 0]}>
-      <primitive object={normalized} />
+      <group scale={fit.scale} position={fit.position}>
+        <primitive object={clone} />
+      </group>
       {accent && (
         <mesh position={[0, 1.66, 0.03]} scale={[0.44, 0.54, 0.27]} castShadow>
           <capsuleGeometry args={[0.38, 0.68, 8, 20]} />
@@ -92,7 +95,7 @@ export default function AvatarScene3D({ profile, garments }: { profile?: Profile
       </Environment>
       <mesh rotation-x={-Math.PI / 2} position={[0, -1.42, 0]} receiveShadow>
         <circleGeometry args={[2.1, 64]} />
-        <meshStandardMaterial color="oklch(0.92 0.02 80)" roughness={0.86} />
+        <meshStandardMaterial color="beige" roughness={0.86} />
       </mesh>
       <Suspense fallback={<Loader />}>
         <FashionAvatar profile={profile} garments={garments} />
