@@ -1,6 +1,6 @@
-import { Suspense, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Html, Lightformer, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
+import { Environment, Html, Lightformer, OrbitControls, useAnimations, useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
 import type { Garments } from "./Avatar3D";
 import type { ProfileRow } from "@/lib/database.types";
@@ -18,13 +18,16 @@ function Loader() {
 
 function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; garments: Garments }) {
   const group = useRef<THREE.Group>(null);
-  const { scene } = useGLTF("/models/nivirobe-avatar.glb");
+  const { scene, animations } = useGLTF("/models/nivirobe-avatar.glb");
+  const { actions } = useAnimations(animations, scene);
   const heightScale = profile?.height_cm ? Math.min(1.08, Math.max(0.92, profile.height_cm / 172)) : 1;
 
   const fit = useMemo(() => {
     scene.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(scene);
     const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const scale = (2.85 * heightScale) / (size.y || 1);
     scene.traverse((object) => {
       if (object instanceof THREE.Mesh) {
         object.castShadow = true;
@@ -32,10 +35,20 @@ function FashionAvatar({ profile, garments }: { profile?: ProfileRow | null; gar
       }
     });
     return {
-      scale: heightScale,
-      position: [-center.x * heightScale, -box.min.y * heightScale, -center.z * heightScale] as [number, number, number],
+      scale,
+      position: [-center.x * scale, -box.min.y * scale, -center.z * scale] as [number, number, number],
     };
   }, [scene, heightScale]);
+
+  useEffect(() => {
+    const action = actions.SambaDance;
+    if (!action) return;
+    action.reset().fadeIn(0.4).play();
+    action.timeScale = 0.18;
+    return () => {
+      action.fadeOut(0.2);
+    };
+  }, [actions]);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
