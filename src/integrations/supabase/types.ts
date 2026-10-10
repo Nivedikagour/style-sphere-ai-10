@@ -14,7 +14,258 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      closet_shares: {
+        Row: {
+          created_at: string
+          id: string
+          invited_email: string
+          owner_id: string
+          owner_label: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          invited_email: string
+          owner_id: string
+          owner_label?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invited_email?: string
+          owner_id?: string
+          owner_label?: string
+        }
+        Relationships: []
+      }
+      outfit_backups: {
+        Row: {
+          created_at: string
+          id: string
+          outfit_count: number
+          snapshot: Json
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          outfit_count?: number
+          snapshot?: Json
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          outfit_count?: number
+          snapshot?: Json
+          user_id?: string
+        }
+        Relationships: []
+      }
+      outfits: {
+        Row: {
+          created_at: string
+          id: string
+          item_ids: string[] | null
+          mood: string | null
+          pieces: string[] | null
+          place: string | null
+          title: string
+          user_id: string
+          weather: string | null
+          why: string | null
+          worn_on: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          item_ids?: string[] | null
+          mood?: string | null
+          pieces?: string[] | null
+          place?: string | null
+          title: string
+          user_id: string
+          weather?: string | null
+          why?: string | null
+          worn_on?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_ids?: string[] | null
+          mood?: string | null
+          pieces?: string[] | null
+          place?: string | null
+          title?: string
+          user_id?: string
+          weather?: string | null
+          why?: string | null
+          worn_on?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          age: number | null
+          avatar_mode: string | null
+          avatar_video_path: string | null
+          avoid_colors: string[] | null
+          body_shape: string | null
+          chest_cm: number | null
+          country: string | null
+          created_at: string
+          email: string | null
+          eye_color: string | null
+          eye_shape: string | null
+          face_shape: string | null
+          facial_features: string | null
+          full_name: string | null
+          gender: string | null
+          hair_color: string | null
+          hair_style: string | null
+          height_cm: number | null
+          hips_cm: number | null
+          id: string
+          occupation: string | null
+          onboarded: boolean
+          preferences_completed: boolean
+          shops: string[]
+          shoulder_cm: number | null
+          skin_tone: string | null
+          style_prefs: string[] | null
+          updated_at: string
+          waist_cm: number | null
+          weight_kg: number | null
+        }
+        Insert: {
+          age?: number | null
+          avatar_mode?: string | null
+          avatar_video_path?: string | null
+          avoid_colors?: string[] | null
+          body_shape?: string | null
+          chest_cm?: number | null
+          country?: string | null
+          created_at?: string
+          email?: string | null
+          eye_color?: string | null
+          eye_shape?: string | null
+          face_shape?: string | null
+          facial_features?: string | null
+          full_name?: string | null
+          gender?: string | null
+          hair_color?: string | null
+          hair_style?: string | null
+          height_cm?: number | null
+          hips_cm?: number | null
+          id: string
+          occupation?: string | null
+          onboarded?: boolean
+          preferences_completed?: boolean
+          shops?: string[]
+          shoulder_cm?: number | null
+          skin_tone?: string | null
+          style_prefs?: string[] | null
+          updated_at?: string
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Update: {
+          age?: number | null
+          avatar_mode?: string | null
+          avatar_video_path?: string | null
+          avoid_colors?: string[] | null
+          body_shape?: string | null
+          chest_cm?: number | null
+          country?: string | null
+          created_at?: string
+          email?: string | null
+          eye_color?: string | null
+          eye_shape?: string | null
+          face_shape?: string | null
+          facial_features?: string | null
+          full_name?: string | null
+          gender?: string | null
+          hair_color?: string | null
+          hair_style?: string | null
+          height_cm?: number | null
+          hips_cm?: number | null
+          id?: string
+          occupation?: string | null
+          onboarded?: boolean
+          preferences_completed?: boolean
+          shops?: string[]
+          shoulder_cm?: number | null
+          skin_tone?: string | null
+          style_prefs?: string[] | null
+          updated_at?: string
+          waist_cm?: number | null
+          weight_kg?: number | null
+        }
+        Relationships: []
+      }
+      wardrobe_items: {
+        Row: {
+          brand: string | null
+          category: string
+          color: string | null
+          created_at: string
+          fabric: string | null
+          favorite: boolean
+          id: string
+          image_path: string | null
+          image_url: string | null
+          name: string
+          pattern: string | null
+          season: string | null
+          source_method: string
+          source_type: string
+          source_url: string | null
+          swatch: string | null
+          user_id: string
+          worn: number
+        }
+        Insert: {
+          brand?: string | null
+          category?: string
+          color?: string | null
+          created_at?: string
+          fabric?: string | null
+          favorite?: boolean
+          id?: string
+          image_path?: string | null
+          image_url?: string | null
+          name: string
+          pattern?: string | null
+          season?: string | null
+          source_method?: string
+          source_type?: string
+          source_url?: string | null
+          swatch?: string | null
+          user_id: string
+          worn?: number
+        }
+        Update: {
+          brand?: string | null
+          category?: string
+          color?: string | null
+          created_at?: string
+          fabric?: string | null
+          favorite?: boolean
+          id?: string
+          image_path?: string | null
+          image_url?: string | null
+          name?: string
+          pattern?: string | null
+          season?: string | null
+          source_method?: string
+          source_type?: string
+          source_url?: string | null
+          swatch?: string | null
+          user_id?: string
+          worn?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
