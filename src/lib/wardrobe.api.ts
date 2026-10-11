@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { OutfitRow, ProfileRow, WardrobeItemRow } from "./database.types";
+import type { Json, OutfitRow, ProfileRow, WardrobeItemRow } from "./database.types";
 
 export async function fetchProfile(userId: string) {
   const { data, error } = await supabase
@@ -25,7 +25,6 @@ export async function fetchItems(userId: string) {
   const { data, error } = await supabase
     .from("wardrobe_items")
     .select("*")
-    .eq("user_id", userId)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return (data ?? []) as WardrobeItemRow[];
@@ -34,7 +33,7 @@ export async function fetchItems(userId: string) {
 export async function createItem(userId: string, item: Partial<WardrobeItemRow>) {
   const { data, error } = await supabase
     .from("wardrobe_items")
-    .insert({ user_id: userId, name: item.name ?? "New piece", ...item })
+    .insert({ ...item, user_id: userId, name: item.name ?? "New piece" })
     .select()
     .single();
   if (error) throw error;
@@ -84,7 +83,62 @@ export async function uploadToWardrobe(userId: string, file: File, folder = "ite
   return path;
 }
 
-export function publicUrl(path: string | null) {
+export async function getWardrobeImageUrl(path: string | null) {
   if (!path) return null;
-  return supabase.storage.from("wardrobe").getPublicUrl(path).data.publicUrl;
+  const { data, error } = await supabase.storage.from("wardrobe").createSignedUrl(path, 60 * 60);
+  if (error) throw error;
+  return data.signedUrl;
+}
+
+export async function createClosetShare(ownerId: string, email: string, ownerLabel: string) {
+  const { data, error } = await supabase
+    .from("closet_shares")
+    .insert({ owner_id: ownerId, invited_email: email.trim().toLowerCase(), owner_label: ownerLabel })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function fetchClosetShares() {
+  const { data, error } = await supabase
+    .from("closet_shares")
+    .select("id, invited_email, created_at")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function fetchSharedOwners() {
+  const { data, error } = await supabase
+    .from("closet_shares")
+    .select("owner_id, owner_label, invited_email")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function deleteClosetShare(id: string) {
+  const { error } = await supabase.from("closet_shares").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export async function createOutfitBackup(userId: string, outfits: OutfitRow[]) {
+  const snapshot = JSON.parse(JSON.stringify(outfits)) as Json;
+  const { data, error } = await supabase
+    .from("outfit_backups")
+    .insert({ user_id: userId, outfit_count: outfits.length, snapshot })
+    .select("id, outfit_count, created_at")
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function fetchOutfitBackups() {
+  const { data, error } = await supabase
+    .from("outfit_backups")
+    .select("id, outfit_count, created_at")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
 }
