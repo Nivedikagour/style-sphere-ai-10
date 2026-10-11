@@ -18,6 +18,8 @@ import { Route as AuthenticatedAvatarSetupRouteImport } from './routes/_authenti
 import { Route as AuthenticatedConsentRouteImport } from './routes/_authenticated/consent'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedOutfitsRouteImport } from './routes/_authenticated/outfits'
+import { Route as AuthenticatedPreferencesRouteImport } from './routes/_authenticated/preferences'
+import { Route as AuthenticatedSharedClosetRouteImport } from './routes/_authenticated/shared-closet'
 import { Route as AuthenticatedTryOnRouteImport } from './routes/_authenticated/try-on'
 import { Route as AuthenticatedWardrobeRouteImport } from './routes/_authenticated/wardrobe'
 
@@ -66,6 +68,18 @@ const AuthenticatedOutfitsRoute = AuthenticatedOutfitsRouteImport.update({
   path: '/outfits',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPreferencesRoute =
+  AuthenticatedPreferencesRouteImport.update({
+    id: '/preferences',
+    path: '/preferences',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSharedClosetRoute =
+  AuthenticatedSharedClosetRouteImport.update({
+    id: '/shared-closet',
+    path: '/shared-closet',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTryOnRoute = AuthenticatedTryOnRouteImport.update({
   id: '/try-on',
   path: '/try-on',
@@ -86,6 +100,8 @@ export interface FileRoutesByFullPath {
   '/consent': typeof AuthenticatedConsentRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/outfits': typeof AuthenticatedOutfitsRoute
+  '/preferences': typeof AuthenticatedPreferencesRoute
+  '/shared-closet': typeof AuthenticatedSharedClosetRoute
   '/try-on': typeof AuthenticatedTryOnRoute
   '/wardrobe': typeof AuthenticatedWardrobeRoute
 }
@@ -98,6 +114,8 @@ export interface FileRoutesByTo {
   '/consent': typeof AuthenticatedConsentRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/outfits': typeof AuthenticatedOutfitsRoute
+  '/preferences': typeof AuthenticatedPreferencesRoute
+  '/shared-closet': typeof AuthenticatedSharedClosetRoute
   '/try-on': typeof AuthenticatedTryOnRoute
   '/wardrobe': typeof AuthenticatedWardrobeRoute
 }
@@ -112,6 +130,8 @@ export interface FileRoutesById {
   '/_authenticated/consent': typeof AuthenticatedConsentRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/outfits': typeof AuthenticatedOutfitsRoute
+  '/_authenticated/preferences': typeof AuthenticatedPreferencesRoute
+  '/_authenticated/shared-closet': typeof AuthenticatedSharedClosetRoute
   '/_authenticated/try-on': typeof AuthenticatedTryOnRoute
   '/_authenticated/wardrobe': typeof AuthenticatedWardrobeRoute
 }
@@ -126,6 +146,8 @@ export interface FileRouteTypes {
     | '/consent'
     | '/dashboard'
     | '/outfits'
+    | '/preferences'
+    | '/shared-closet'
     | '/try-on'
     | '/wardrobe'
   fileRoutesByTo: FileRoutesByTo
@@ -138,6 +160,8 @@ export interface FileRouteTypes {
     | '/consent'
     | '/dashboard'
     | '/outfits'
+    | '/preferences'
+    | '/shared-closet'
     | '/try-on'
     | '/wardrobe'
   id:
@@ -151,6 +175,8 @@ export interface FileRouteTypes {
     | '/_authenticated/consent'
     | '/_authenticated/dashboard'
     | '/_authenticated/outfits'
+    | '/_authenticated/preferences'
+    | '/_authenticated/shared-closet'
     | '/_authenticated/try-on'
     | '/_authenticated/wardrobe'
   fileRoutesById: FileRoutesById
@@ -228,6 +254,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOutfitsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/preferences': {
+      id: '/_authenticated/preferences'
+      path: '/preferences'
+      fullPath: '/preferences'
+      preLoaderRoute: typeof AuthenticatedPreferencesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/shared-closet': {
+      id: '/_authenticated/shared-closet'
+      path: '/shared-closet'
+      fullPath: '/shared-closet'
+      preLoaderRoute: typeof AuthenticatedSharedClosetRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/try-on': {
       id: '/_authenticated/try-on'
       path: '/try-on'
@@ -250,6 +290,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedConsentRoute: typeof AuthenticatedConsentRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedOutfitsRoute: typeof AuthenticatedOutfitsRoute
+  AuthenticatedPreferencesRoute: typeof AuthenticatedPreferencesRoute
+  AuthenticatedSharedClosetRoute: typeof AuthenticatedSharedClosetRoute
   AuthenticatedTryOnRoute: typeof AuthenticatedTryOnRoute
   AuthenticatedWardrobeRoute: typeof AuthenticatedWardrobeRoute
 }
@@ -259,6 +301,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedConsentRoute: AuthenticatedConsentRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedOutfitsRoute: AuthenticatedOutfitsRoute,
+  AuthenticatedPreferencesRoute: AuthenticatedPreferencesRoute,
+  AuthenticatedSharedClosetRoute: AuthenticatedSharedClosetRoute,
   AuthenticatedTryOnRoute: AuthenticatedTryOnRoute,
   AuthenticatedWardrobeRoute: AuthenticatedWardrobeRoute,
 }
