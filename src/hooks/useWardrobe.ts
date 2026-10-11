@@ -8,6 +8,9 @@ import {
   fetchItems,
   fetchOutfits,
   fetchProfile,
+  createOutfitBackup,
+  fetchOutfitBackups,
+  restoreOutfitBackup,
   toggleFavorite,
 } from "@/lib/wardrobe.api";
 import type { OutfitRow, WardrobeItemRow } from "@/lib/database.types";
@@ -17,7 +20,10 @@ export function useProfile() {
   return useQuery({
     queryKey: ["profile", user?.id],
     enabled: !!user,
-    queryFn: () => fetchProfile(user!.id),
+    queryFn: async () => {
+      if (!user) return null;
+      return fetchProfile(user.id);
+    },
   });
 }
 
@@ -26,7 +32,10 @@ export function useItems() {
   return useQuery({
     queryKey: ["items", user?.id],
     enabled: !!user,
-    queryFn: () => fetchItems(user!.id),
+    queryFn: async () => {
+      if (!user) return [];
+      return fetchItems(user.id);
+    },
     initialData: [] as WardrobeItemRow[],
   });
 }
@@ -36,7 +45,10 @@ export function useOutfits() {
   return useQuery({
     queryKey: ["outfits", user?.id],
     enabled: !!user,
-    queryFn: () => fetchOutfits(user!.id),
+    queryFn: async () => {
+      if (!user) return [];
+      return fetchOutfits(user.id);
+    },
     initialData: [] as OutfitRow[],
   });
 }
@@ -46,10 +58,14 @@ export function useWardrobeMutations() {
   const qc = useQueryClient();
   const invalidateItems = () => qc.invalidateQueries({ queryKey: ["items", user?.id] });
   const invalidateOutfits = () => qc.invalidateQueries({ queryKey: ["outfits", user?.id] });
+  const invalidateBackups = () => qc.invalidateQueries({ queryKey: ["outfit-backups", user?.id] });
 
   return {
     addItem: useMutation({
-      mutationFn: (item: Partial<WardrobeItemRow>) => createItem(user!.id, item),
+      mutationFn: (item: Partial<WardrobeItemRow>) => {
+        if (!user) throw new Error("Sign in to add wardrobe items.");
+        return createItem(user.id, item);
+      },
       onSuccess: invalidateItems,
     }),
     removeItem: useMutation({ mutationFn: deleteItem, onSuccess: invalidateItems }),
@@ -59,9 +75,36 @@ export function useWardrobeMutations() {
       onSuccess: invalidateItems,
     }),
     saveOutfit: useMutation({
-      mutationFn: (outfit: Partial<OutfitRow>) => createOutfit(user!.id, outfit),
+      mutationFn: (outfit: Partial<OutfitRow>) => {
+        if (!user) throw new Error("Sign in to save this look.");
+        return createOutfit(user.id, outfit);
+      },
       onSuccess: invalidateOutfits,
     }),
     removeOutfit: useMutation({ mutationFn: deleteOutfit, onSuccess: invalidateOutfits }),
+    createBackup: useMutation({
+      mutationFn: (outfits: OutfitRow[]) => {
+        if (!user) throw new Error("Sign in to back up outfits.");
+        return createOutfitBackup(user.id, outfits);
+      },
+      onSuccess: invalidateBackups,
+    }),
+    restoreBackup: useMutation({
+      mutationFn: (snapshot: import("@/lib/database.types").Json) => {
+        if (!user) throw new Error("Sign in to restore outfits.");
+        return restoreOutfitBackup(snapshot, user.id);
+      },
+      onSuccess: invalidateOutfits,
+    }),
   };
+}
+
+export function useOutfitBackups() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["outfit-backups", user?.id],
+    enabled: !!user,
+    queryFn: () => fetchOutfitBackups(),
+    initialData: [],
+  });
 }

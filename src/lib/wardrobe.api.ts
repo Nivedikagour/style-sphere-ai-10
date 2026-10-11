@@ -25,6 +25,17 @@ export async function fetchItems(userId: string) {
   const { data, error } = await supabase
     .from("wardrobe_items")
     .select("*")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as WardrobeItemRow[];
+}
+
+export async function fetchItemsForOwner(ownerId: string) {
+  const { data, error } = await supabase
+    .from("wardrobe_items")
+    .select("*")
+    .eq("user_id", ownerId)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return (data ?? []) as WardrobeItemRow[];
@@ -132,6 +143,30 @@ export async function createOutfitBackup(userId: string, outfits: OutfitRow[]) {
     .single();
   if (error) throw error;
   return data;
+}
+
+export async function restoreOutfitBackup(snapshot: Json, userId: string) {
+  if (!Array.isArray(snapshot)) throw new Error("This backup could not be restored.");
+  const restored = snapshot.flatMap((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return [];
+    const row = entry as Record<string, Json>;
+    if (typeof row.title !== "string") return [];
+    return [{
+      user_id: userId,
+      title: row.title,
+      worn_on: typeof row.worn_on === "string" ? row.worn_on : null,
+      place: typeof row.place === "string" ? row.place : null,
+      weather: typeof row.weather === "string" ? row.weather : null,
+      mood: typeof row.mood === "string" ? row.mood : null,
+      item_ids: Array.isArray(row.item_ids) ? row.item_ids.filter((id): id is string => typeof id === "string") : [],
+      pieces: Array.isArray(row.pieces) ? row.pieces.filter((piece): piece is string => typeof piece === "string") : [],
+      why: typeof row.why === "string" ? row.why : null,
+    }];
+  });
+  if (!restored.length) return 0;
+  const { error } = await supabase.from("outfits").insert(restored);
+  if (error) throw error;
+  return restored.length;
 }
 
 export async function fetchOutfitBackups() {
