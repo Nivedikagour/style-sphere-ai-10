@@ -21,6 +21,11 @@ export type ProfileRow = {
   hair_color: string | null;
   facial_features: string | null;
   gender: string | null;
+  country: string | null;
+  shops: string[];
+  occupation: string | null;
+  age: number | null;
+  preferences_completed: boolean;
   style_prefs: string[] | null;
   avoid_colors: string[] | null;
   onboarded: boolean;
@@ -40,6 +45,10 @@ export type WardrobeItemRow = {
   fabric: string | null;
   pattern: string | null;
   image_path: string | null;
+  image_url: string | null;
+  source_type: "owned" | "online";
+  source_method: "album" | "camera" | "web" | "online_store";
+  source_url: string | null;
   worn: number;
   favorite: boolean;
   created_at: string;
@@ -72,6 +81,20 @@ export type Database = {
       profiles: Table<ProfileRow>;
       wardrobe_items: Table<WardrobeItemRow>;
       outfits: Table<OutfitRow>;
+      closet_shares: Table<{
+        id: string;
+        owner_id: string;
+        invited_email: string;
+        owner_label: string;
+        created_at: string;
+      }>;
+      outfit_backups: Table<{
+        id: string;
+        user_id: string;
+        outfit_count: number;
+        snapshot: Json;
+        created_at: string;
+      }>;
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
