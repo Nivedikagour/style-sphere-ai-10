@@ -13,6 +13,7 @@ import {
   fetchProfile,
   createOutfitBackup,
   fetchOutfitBackups,
+  fetchOutfitBackup,
   restoreOutfitBackup,
   toggleFavorite,
 } from "@/lib/wardrobe.api";
@@ -93,8 +94,9 @@ export function useWardrobeMutations() {
       onSuccess: invalidateBackups,
     }),
     restoreBackup: useMutation({
-      mutationFn: (snapshot: import("@/lib/database.types").Json) => {
+      mutationFn: async (backupId: string) => {
         if (!user) throw new Error("Sign in to restore outfits.");
+        const snapshot = await fetchOutfitBackup(backupId);
         return restoreOutfitBackup(snapshot, user.id);
       },
       onSuccess: invalidateOutfits,

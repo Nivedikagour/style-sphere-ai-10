@@ -114,7 +114,7 @@ export async function createClosetShare(ownerId: string, email: string, ownerLab
 export async function fetchClosetShares() {
   const { data, error } = await supabase
     .from("closet_shares")
-    .select("id, invited_email, created_at")
+    .select("id, owner_id, invited_email, created_at")
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data ?? [];
@@ -193,4 +193,14 @@ export async function fetchOutfitBackups() {
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data ?? [];
+}
+
+export async function fetchOutfitBackup(id: string) {
+  const { data, error } = await supabase
+    .from("outfit_backups")
+    .select("snapshot")
+    .eq("id", id)
+    .single();
+  if (error) throw error;
+  return data.snapshot as Json;
 }

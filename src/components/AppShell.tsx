@@ -8,6 +8,7 @@ import {
   Layers,
   Search,
   LogOut,
+  UsersRound,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Aurora } from "./Aurora";
@@ -18,6 +19,7 @@ const nav = [
   { label: "Wardrobe", to: "/wardrobe", icon: Shirt },
   { label: "Outfits", to: "/outfits", icon: Layers },
   { label: "Try-On", to: "/try-on", icon: UserRound },
+  { label: "Shared", to: "/shared-closet", icon: UsersRound },
 ];
 
 
