@@ -129,6 +129,23 @@ export async function fetchSharedOwners() {
   return data ?? [];
 }
 
+export async function fetchSharedClosets(email: string) {
+  const normalizedEmail = email.trim().toLowerCase();
+  if (!normalizedEmail) return [];
+  const { data: shares, error: shareError } = await supabase
+    .from("closet_shares")
+    .select("owner_id, owner_label, invited_email")
+    .eq("invited_email", normalizedEmail)
+    .order("created_at", { ascending: false });
+  if (shareError) throw shareError;
+  const results = await Promise.all((shares ?? []).map(async (share) => ({
+    ownerId: share.owner_id,
+    label: share.owner_label,
+    items: await fetchItemsForOwner(share.owner_id),
+  })));
+  return results;
+}
+
 export async function deleteClosetShare(id: string) {
   const { error } = await supabase.from("closet_shares").delete().eq("id", id);
   if (error) throw error;
