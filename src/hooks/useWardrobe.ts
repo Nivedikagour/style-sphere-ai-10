@@ -2,11 +2,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import {
   createItem,
+  createClosetShare,
+  deleteClosetShare,
   createOutfit,
   deleteItem,
   deleteOutfit,
   fetchItems,
   fetchOutfits,
+  fetchClosetShares,
   fetchProfile,
   createOutfitBackup,
   fetchOutfitBackups,
@@ -96,6 +99,17 @@ export function useWardrobeMutations() {
       },
       onSuccess: invalidateOutfits,
     }),
+    shareCloset: useMutation({
+      mutationFn: ({ email, ownerLabel }: { email: string; ownerLabel: string }) => {
+        if (!user) throw new Error("Sign in to share your closet.");
+        return createClosetShare(user.id, email, ownerLabel);
+      },
+      onSuccess: () => qc.invalidateQueries({ queryKey: ["closet-shares", user?.id] }),
+    }),
+    removeClosetShare: useMutation({
+      mutationFn: deleteClosetShare,
+      onSuccess: () => qc.invalidateQueries({ queryKey: ["closet-shares", user?.id] }),
+    }),
   };
 }
 
@@ -105,6 +119,16 @@ export function useOutfitBackups() {
     queryKey: ["outfit-backups", user?.id],
     enabled: !!user,
     queryFn: () => fetchOutfitBackups(),
+    initialData: [],
+  });
+}
+
+export function useClosetShares() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["closet-shares", user?.id],
+    enabled: !!user,
+    queryFn: () => fetchClosetShares(),
     initialData: [],
   });
 }
