@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin, CloudSun, Trash2, Sparkles } from "lucide-react";
+import { MapPin, CloudSun, Trash2, Sparkles, Archive, RotateCcw, Loader2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Avatar3D, garmentsFrom } from "@/components/Avatar3D";
-import { useItems, useOutfits, useProfile, useWardrobeMutations } from "@/hooks/useWardrobe";
+import { useItems, useOutfitBackups, useOutfits, useProfile, useWardrobeMutations } from "@/hooks/useWardrobe";
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/outfits")({
   head: () => ({
@@ -19,16 +21,53 @@ export const Route = createFileRoute("/_authenticated/outfits")({
 });
 
 function Outfits() {
+  const { user } = useAuth();
   const { data: outfits } = useOutfits();
+  const { data: backups } = useOutfitBackups();
   const { data: items } = useItems();
   const { data: profile } = useProfile();
-  const { removeOutfit } = useWardrobeMutations();
+  const { removeOutfit, createBackup, restoreBackup } = useWardrobeMutations();
+
+  async function backup() {
+    try {
+      const created = await createBackup.mutateAsync(outfits);
+      toast.success(`${created.outfit_count} saved look${created.outfit_count === 1 ? "" : "s"} backed up`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not back up outfits");
+    }
+  }
+
+  async function restore(id: string) {
+    try {
+      const count = await restoreBackup.mutateAsync(id);
+      toast.success(`${count} saved look${count === 1 ? "" : "s"} restored`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not restore this backup");
+    }
+  }
 
   return (
     <AppShell
       title="Outfit History"
       subtitle={outfits.length ? `${outfits.length} look${outfits.length === 1 ? "" : "s"} saved` : "No looks saved yet"}
     >
+      <div className="mb-5 flex flex-wrap items-center gap-3 border-b border-border pb-4">
+        <button type="button" onClick={backup} disabled={createBackup.isPending} className="cta inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium disabled:opacity-50">
+          {createBackup.isPending ? <Loader2 className="size-4 animate-spin" /> : <Archive className="size-4" />}
+          Back up to cloud
+        </button>
+        {backups.length > 0 && (
+          <label className="ml-auto flex items-center gap-2 text-xs text-muted-foreground">
+            <span>Restore backup</span>
+            <select defaultValue="" onChange={(event) => { if (event.target.value) void restore(event.target.value); }} disabled={restoreBackup.isPending} className="max-w-52 rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground">
+              <option value="" disabled>Choose a backup</option>
+              {backups.map((backup) => <option key={backup.id} value={backup.id}>{new Date(backup.created_at).toLocaleDateString()} · {backup.outfit_count} looks</option>)}
+            </select>
+            {restoreBackup.isPending && <RotateCcw className="size-4 animate-spin" />}
+          </label>
+        )}
+      </div>
+      {backups.length > 0 && <p className="-mt-3 mb-5 text-xs text-muted-foreground">Last cloud backup: {new Date(backups[0].created_at).toLocaleString()}</p>}
       {outfits.length === 0 ? (
         <div className="glass flex flex-col items-center gap-3 rounded-3xl p-10 text-center">
           <Sparkles className="size-6 text-primary" />
