@@ -47,7 +47,14 @@ function AuthPage() {
   const [cooldown, setCooldown] = useState(0);
 
   useEffect(() => {
-    if (!loading && session) navigate({ to: "/dashboard", replace: true });
+    if (!loading && session) {
+      void supabase
+        .from("profiles")
+        .select("preferences_completed")
+        .eq("id", session.user.id)
+        .maybeSingle()
+        .then(({ data }) => navigate({ to: data?.preferences_completed ? "/dashboard" : "/preferences", replace: true }));
+    }
   }, [loading, session, navigate]);
 
   useEffect(() => {
@@ -59,7 +66,7 @@ function AuthPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!isSupabaseConfigured) {
-      toast.error("Add your Supabase publishable key in src/lib/supabase.ts first.");
+      toast.error("Account sign-in is not available right now.");
       return;
     }
     setBusy(true);
@@ -79,7 +86,7 @@ function AuthPage() {
           setSent("verify");
           setCooldown(45);
         } else {
-          navigate({ to: "/consent" });
+          navigate({ to: "/preferences" });
         }
       } else if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });

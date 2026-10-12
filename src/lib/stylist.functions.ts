@@ -18,6 +18,12 @@ type StylistInput = {
   tempC?: number | null;
   humidity?: number | null;
   wardrobe?: string[] | null;
+  gender?: string | null;
+  country?: string | null;
+  shops?: string[] | null;
+  occupation?: string | null;
+  age?: number | null;
+  stylePreferences?: string[] | null;
   question?: string | null;
 };
 
@@ -36,6 +42,12 @@ export const getStylistBrief = createServerFn({ method: "POST" })
     const prompt = [
       "You are a Gen-Z fashion stylist for a digital wardrobe app.",
       data.city ? `User location: ${data.city}.` : "",
+      data.country ? `User-selected country: ${data.country}.` : "",
+      data.gender && data.gender !== "Prefer not to say" ? `Gender identity (use only to avoid mismatched styling assumptions): ${data.gender}.` : "",
+      data.occupation ? `Daily context/occupation: ${data.occupation}.` : "",
+      data.age ? `Age: ${data.age}. Keep recommendations age-appropriate without stereotyping.` : "",
+      data.shops?.length ? `Their usual shops: ${data.shops.join(", ")}.` : "",
+      data.stylePreferences?.length ? `Preferred styles: ${data.stylePreferences.join(", ")}.` : "",
       data.weather
         ? `Weather right now: ${data.weather}, ${data.tempC ?? "?"}°C, humidity ${data.humidity ?? "?"}%.`
         : "",
