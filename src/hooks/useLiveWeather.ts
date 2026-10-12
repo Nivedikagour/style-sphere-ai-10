@@ -5,6 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { getConsent, requestLocation } from "@/lib/consent";
 import { getWeather } from "@/lib/weather.functions";
 import { getStylistBrief } from "@/lib/stylist.functions";
+import { useProfile } from "@/hooks/useWardrobe";
 
 export type Coords = { lat: number; lon: number };
 
@@ -46,12 +47,13 @@ export function useLiveWeather() {
   return { ...weather, coords, denied };
 }
 
-export function useStylistBrief(wardrobe: string[]) {
+export function useStylistBrief() {
   const { data: weather } = useLiveWeather();
+  const { data: profile } = useProfile();
   const briefFn = useServerFn(getStylistBrief);
 
   return useQuery({
-    queryKey: ["stylist", weather?.city, weather?.condition, weather?.tempC],
+    queryKey: ["stylist", weather?.city, weather?.condition, weather?.tempC, profile?.id],
     queryFn: () =>
       briefFn({
         data: {
@@ -59,10 +61,9 @@ export function useStylistBrief(wardrobe: string[]) {
           weather: weather?.description ?? null,
           tempC: weather?.tempC ?? null,
           humidity: weather?.humidity ?? null,
-          wardrobe,
         },
       }),
-    enabled: !!weather,
+    enabled: !!profile,
     staleTime: 30 * 60 * 1000,
   });
 }

@@ -1,6 +1,7 @@
 import { Heart, Trash2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import type { WardrobeItemRow } from "@/lib/database.types";
-import { publicUrl } from "@/lib/wardrobe.api";
+import { getWardrobeImageUrl } from "@/lib/wardrobe.api";
 
 export function ItemCard({
   item,
@@ -11,7 +12,13 @@ export function ItemCard({
   onToggleFavorite?: (item: WardrobeItemRow) => void;
   onDelete?: (item: WardrobeItemRow) => void;
 }) {
-  const img = publicUrl(item.image_path);
+  const { data: signedImage } = useQuery({
+    queryKey: ["wardrobe-image", item.image_path],
+    queryFn: () => getWardrobeImageUrl(item.image_path),
+    enabled: !!item.image_path,
+    staleTime: 45 * 60 * 1000,
+  });
+  const img = item.image_url ?? signedImage;
 
   return (
     <article className="group relative rounded-3xl border border-border bg-card p-3 transition-transform duration-500 hover:-translate-y-1">

@@ -114,7 +114,7 @@ export async function createClosetShare(ownerId: string, email: string, ownerLab
 export async function fetchClosetShares() {
   const { data, error } = await supabase
     .from("closet_shares")
-    .select("id, invited_email, created_at")
+    .select("id, owner_id, invited_email, created_at")
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data ?? [];
@@ -127,6 +127,23 @@ export async function fetchSharedOwners() {
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data ?? [];
+}
+
+export async function fetchSharedClosets(email: string) {
+  const normalizedEmail = email.trim().toLowerCase();
+  if (!normalizedEmail) return [];
+  const { data: shares, error: shareError } = await supabase
+    .from("closet_shares")
+    .select("owner_id, owner_label, invited_email")
+    .eq("invited_email", normalizedEmail)
+    .order("created_at", { ascending: false });
+  if (shareError) throw shareError;
+  const results = await Promise.all((shares ?? []).map(async (share) => ({
+    ownerId: share.owner_id,
+    label: share.owner_label,
+    items: await fetchItemsForOwner(share.owner_id),
+  })));
+  return results;
 }
 
 export async function deleteClosetShare(id: string) {
@@ -176,4 +193,14 @@ export async function fetchOutfitBackups() {
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data ?? [];
+}
+
+export async function fetchOutfitBackup(id: string) {
+  const { data, error } = await supabase
+    .from("outfit_backups")
+    .select("snapshot")
+    .eq("id", id)
+    .single();
+  if (error) throw error;
+  return data.snapshot as Json;
 }
