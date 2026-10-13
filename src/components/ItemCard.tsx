@@ -1,4 +1,4 @@
-import { Heart, Trash2 } from "lucide-react";
+import { ExternalLink, Heart, Trash2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { WardrobeItemRow } from "@/lib/database.types";
 import { getWardrobeImageUrl } from "@/lib/wardrobe.api";
@@ -67,6 +67,11 @@ export function ItemCard({
           <span className="rounded-full bg-secondary px-2 py-0.5">{item.season ?? item.category}</span>
           <span>Worn {item.worn}×</span>
         </div>
+        {item.source_url && (
+          <a href={item.source_url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
+            View product <ExternalLink className="size-3" />
+          </a>
+        )}
       </div>
     </article>
   );
