@@ -111,10 +111,11 @@ export async function createClosetShare(ownerId: string, email: string, ownerLab
   return data;
 }
 
-export async function fetchClosetShares() {
+export async function fetchClosetShares(ownerId: string) {
   const { data, error } = await supabase
     .from("closet_shares")
     .select("id, owner_id, invited_email, created_at")
+    .eq("owner_id", ownerId)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data ?? [];

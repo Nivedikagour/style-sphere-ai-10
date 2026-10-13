@@ -50,6 +50,7 @@ export function useLiveWeather() {
 export function useStylistBrief() {
   const { data: weather } = useLiveWeather();
   const { data: profile } = useProfile();
+  const { user } = useAuth();
   const briefFn = useServerFn(getStylistBrief);
 
   return useQuery({
@@ -63,7 +64,7 @@ export function useStylistBrief() {
           humidity: weather?.humidity ?? null,
         },
       }),
-    enabled: !!profile,
+    enabled: !!profile && !!user && getConsent(user.id)?.privacy === true,
     staleTime: 30 * 60 * 1000,
   });
 }

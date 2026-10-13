@@ -27,7 +27,7 @@ function Dashboard() {
   const { data: profile } = useProfile();
   const { setFavorite, removeItem } = useWardrobeMutations();
   const { data: weather, isLoading: weatherLoading, denied } = useLiveWeather();
-  const { data: brief, isLoading: briefLoading } = useStylistBrief(items.map((i) => i.name));
+  const { data: brief, isLoading: briefLoading } = useStylistBrief();
 
   const count = (match: (c: string) => boolean) =>
     items.filter((i) => match(i.category.toLowerCase())).length;
