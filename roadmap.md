@@ -2,8 +2,8 @@
 - [x] Add facial and hair personalization to avatar setup.
 - [x] Refine the fashion avatar across Try-On and saved looks.
 - [x] Verify the password interaction and check live errors.
-- [ ] Add signup onboarding cards and persist gender, country, favorite shops, occupation, and age; pass preferences into Gemini styling.
-- [ ] Separate owned clothes from web/store finds; support album, camera, web, and product-link additions.
-- [ ] Keep saved outfits backed up in the cloud and keep Try-On available for all wardrobe pieces.
-- [ ] Add email-based, read-only closet sharing for signed-in friends.
+- [x] Add signup onboarding cards and persist gender, country, favorite shops, occupation, and age; pass preferences into consent-gated Gemini styling.
+- [x] Separate owned clothes from web/store finds; support album, camera, web, and product-link additions.
+- [x] Keep saved outfits backed up in the cloud and keep Try-On available for all wardrobe pieces.
+- [x] Add email-based, read-only closet sharing for signed-in friends.
 - [ ] Integrate a premium, neutral, scan-personalized 3D mannequin with replaceable clothing layers. Blocked: requires the user's 3D avatar creation API documentation and credentials.

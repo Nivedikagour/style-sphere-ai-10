@@ -1,4 +1,4 @@
-import { Heart, Trash2 } from "lucide-react";
+import { ExternalLink, Heart, Trash2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { WardrobeItemRow } from "@/lib/database.types";
 import { getWardrobeImageUrl } from "@/lib/wardrobe.api";
@@ -7,10 +7,12 @@ export function ItemCard({
   item,
   onToggleFavorite,
   onDelete,
+  readOnly = false,
 }: {
   item: WardrobeItemRow;
   onToggleFavorite?: (item: WardrobeItemRow) => void;
   onDelete?: (item: WardrobeItemRow) => void;
+  readOnly?: boolean;
 }) {
   const { data: signedImage } = useQuery({
     queryKey: ["wardrobe-image", item.image_path],
@@ -36,7 +38,7 @@ export function ItemCard({
             style={{ background: item.swatch ?? "oklch(0.85 0.02 80)" }}
           />
         )}
-        <button
+        {!readOnly && <button
           onClick={() => onToggleFavorite?.(item)}
           className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/70 transition-colors hover:bg-background"
           aria-label={item.favorite ? "Remove from favorites" : "Add to favorites"}
@@ -45,8 +47,8 @@ export function ItemCard({
           <Heart
             className={`size-3.5 ${item.favorite ? "fill-primary text-primary" : "text-muted-foreground"}`}
           />
-        </button>
-        {onDelete && (
+        </button>}
+        {!readOnly && onDelete && (
           <button
             onClick={() => onDelete(item)}
             className="absolute left-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/70 opacity-0 transition-opacity hover:bg-background group-hover:opacity-100"
@@ -65,6 +67,11 @@ export function ItemCard({
           <span className="rounded-full bg-secondary px-2 py-0.5">{item.season ?? item.category}</span>
           <span>Worn {item.worn}×</span>
         </div>
+        {item.source_url && (
+          <a href={item.source_url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs text-primary hover:underline">
+            View product <ExternalLink className="size-3" />
+          </a>
+        )}
       </div>
     </article>
   );

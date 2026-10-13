@@ -130,7 +130,7 @@ export function useClosetShares() {
   return useQuery({
     queryKey: ["closet-shares", user?.id],
     enabled: !!user,
-    queryFn: () => fetchClosetShares(),
+    queryFn: () => user ? fetchClosetShares(user.id) : Promise.resolve([]),
     initialData: [],
   });
 }

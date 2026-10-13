@@ -56,6 +56,11 @@ function Preferences() {
       toast.error("Complete each field to personalize your closet.");
       return;
     }
+    const numericAge = Number(age);
+    if (!Number.isInteger(numericAge) || numericAge < 13 || numericAge > 120) {
+      toast.error("Enter an age from 13 to 120.");
+      return;
+    }
     setBusy(true);
     try {
       await saveProfile(user.id, {
@@ -63,7 +68,7 @@ function Preferences() {
         country: country.trim(),
         shops: selectedShops,
         occupation: occupation.trim(),
-        age: Number(age),
+        age: numericAge,
         preferences_completed: true,
       });
       await navigate({ to: "/consent" });
