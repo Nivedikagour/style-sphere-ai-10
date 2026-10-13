@@ -254,7 +254,6 @@ function ShareClosetSheet({ shares, onClose }: { shares: { id: string; invited_e
   const { shareCloset, removeClosetShare } = useWardrobeMutations();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   async function share() {
     if (!user || !email.includes("@")) return;
@@ -277,7 +276,7 @@ function ShareClosetSheet({ shares, onClose }: { shares: { id: string; invited_e
         <p className="mt-2 text-sm text-muted-foreground">Friends can view your saved pieces after signing in with this email. They can’t edit your closet.</p>
         <label className="mt-5 block"><span className="text-xs text-muted-foreground">Friend’s NIVIROBE email</span><input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="friend@email.com" className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" /></label>
         <button type="button" onClick={share} disabled={busy || !email.includes("@")} className="cta mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold disabled:opacity-50">{busy && <Loader2 className="size-4 animate-spin" />}Share closet</button>
-        <button type="button" onClick={async () => { await navigator.clipboard.writeText(`${window.location.origin}/shared-closet`); setCopied(true); }} className="mt-3 w-full rounded-full border border-border px-4 py-2.5 text-sm text-muted-foreground">{copied ? "Link copied" : "Copy shared-closet link"}</button>
+        <p className="mt-3 text-center text-xs text-muted-foreground">After accepting, your friend can open this closet from “Shared with me.”</p>
         {shares.length > 0 && <div className="mt-6 border-t border-border pt-4"><h3 className="text-xs font-medium">People with access</h3><ul className="mt-2 space-y-2">{shares.map((share) => <li key={share.id} className="flex items-center justify-between gap-3 text-sm"><span className="truncate">{share.invited_email}</span><button type="button" onClick={() => removeClosetShare.mutate(share.id)} aria-label={`Remove access for ${share.invited_email}`} className="shrink-0 text-xs text-muted-foreground hover:text-foreground">Remove</button></li>)}</ul></div>}
       </div>
     </div>
