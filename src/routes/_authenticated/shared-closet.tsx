@@ -42,7 +42,7 @@ function SharedCloset() {
           {closets.map((closet) => (
             <section key={closet.ownerId}>
               <h2 className="mb-3 font-display text-lg font-semibold">{closet.label}’s closet</h2>
-              {closet.items.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">{closet.items.map((item) => <ItemCard key={item.id} item={item} />)}</div> : <p className="border-t border-border py-5 text-sm text-muted-foreground">This closet is empty for now.</p>}
+              {closet.items.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">{closet.items.map((item) => <ItemCard key={item.id} item={item} readOnly />)}</div> : <p className="border-t border-border py-5 text-sm text-muted-foreground">This closet is empty for now.</p>}
             </section>
           ))}
         </div>
