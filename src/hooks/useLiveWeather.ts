@@ -21,6 +21,7 @@ export function useCoords() {
       setCoords(saved);
       return;
     }
+    if (getConsent(user.id)?.location !== "granted") return;
     let alive = true;
     requestLocation()
       .then((c) => alive && setCoords(c))

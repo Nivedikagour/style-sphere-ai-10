@@ -126,7 +126,7 @@ function AddItemSheet({ defaultSource, onClose }: { defaultSource: "owned" | "on
         color: swatch.name,
         swatch: swatch.value,
         image_path,
-        source_type: defaultSource,
+        source_type: method === "album" || method === "camera" ? "owned" : "online",
         source_method: method,
         source_url: sourceUrl.trim() || null,
       });

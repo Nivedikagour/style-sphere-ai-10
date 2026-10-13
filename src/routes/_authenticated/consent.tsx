@@ -140,17 +140,17 @@ function ConsentScreen() {
             <div className="min-w-0">
               <h2 className="font-display text-base font-semibold">Privacy consent</h2>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                We store your clothing photos, measurements and any avatar scan to generate outfits
-                and try-on previews. They stay private to your account, are never sold, and you can
-                delete them anytime.
+                Your clothing photos, measurements and avatar scan stay private to your account.
+                Profile details and clothing names are shared with our AI service for style
+                suggestions; photos and scans are not sent for styling. You can delete your data anytime.
               </p>
             </div>
           </div>
 
           <ul className="mt-4 space-y-2 text-xs text-muted-foreground">
             {[
-              "Photos and scans are encrypted and visible only to you",
-              "AI processing happens on your items to tag and style them",
+              "Photos and scans stay in your private account storage",
+              "Selected profile details and clothing names are sent to AI for styling suggestions",
               "Delete your account and everything goes with it",
             ].map((t) => (
               <li key={t} className="flex items-start gap-2">
