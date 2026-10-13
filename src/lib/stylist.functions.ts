@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { z } from "zod";
 
 export type StylistPick = {
   look: string;
@@ -13,13 +14,13 @@ export type StylistBrief = {
   picks: StylistPick[];
 };
 
-type StylistInput = {
-  city?: string | null;
-  weather?: string | null;
-  tempC?: number | null;
-  humidity?: number | null;
-  question?: string | null;
-};
+const stylistInputSchema = z.object({
+  city: z.string().trim().max(100).nullable().optional(),
+  weather: z.string().trim().max(120).nullable().optional(),
+  tempC: z.number().min(-100).max(70).nullable().optional(),
+  humidity: z.number().min(0).max(100).nullable().optional(),
+  question: z.string().trim().max(500).nullable().optional(),
+});
 
 const FALLBACK: StylistBrief = {
   headline: "Keep it light and layered",
@@ -29,7 +30,7 @@ const FALLBACK: StylistBrief = {
 
 export const getStylistBrief = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: StylistInput) => input ?? {})
+  .inputValidator((input) => stylistInputSchema.parse(input ?? {}))
   .handler(async ({ data, context }): Promise<StylistBrief> => {
     const key = process.env["GEMINI_API_KEY"];
     if (!key) return FALLBACK;
