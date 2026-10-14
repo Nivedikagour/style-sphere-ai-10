@@ -165,11 +165,24 @@ export async function createOutfitBackup(userId: string, outfits: OutfitRow[]) {
 
 export async function restoreOutfitBackup(snapshot: Json, userId: string) {
   if (!Array.isArray(snapshot)) throw new Error("This backup could not be restored.");
+  const savedIds = snapshot.flatMap((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return [];
+    const id = (entry as Record<string, Json>).id;
+    return typeof id === "string" ? [id] : [];
+  });
+  const { data: existing, error: existingError } = await supabase
+    .from("outfits")
+    .select("id")
+    .eq("user_id", userId)
+    .in("id", savedIds.length ? savedIds : ["00000000-0000-0000-0000-000000000000"]);
+  if (existingError) throw existingError;
+  const existingIds = new Set((existing ?? []).map((row) => row.id));
   const restored = snapshot.flatMap((entry) => {
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) return [];
     const row = entry as Record<string, Json>;
-    if (typeof row.title !== "string") return [];
+    if (typeof row.title !== "string" || (typeof row.id === "string" && existingIds.has(row.id))) return [];
     return [{
+      ...(typeof row.id === "string" ? { id: row.id } : {}),
       user_id: userId,
       title: row.title,
       worn_on: typeof row.worn_on === "string" ? row.worn_on : null,
