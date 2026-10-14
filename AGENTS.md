@@ -12,3 +12,4 @@
 ## Application architecture
 - Keep signup personalization in the authenticated onboarding flow and persist it on the user's profile, so returning users can skip it reliably.
 - Implement friend closet access as an email-scoped, read-only sharing record enforced by row-level security; UI routing alone is not a security boundary.
+- Store explicit outfit backup snapshots in an owner-scoped cloud table so users can restore saved looks without changing normal outfit sync.
