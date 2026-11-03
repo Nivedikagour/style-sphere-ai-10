@@ -97,6 +97,12 @@
     oklch(0.42 0.04 55) 60%,
     oklch(0.48 0.05 50)
   );
+  --gradient-flash: linear-gradient(
+    165deg,
+    oklch(0.91 0.055 84),
+    oklch(0.88 0.065 70) 45%,
+    oklch(0.87 0.055 52)
+  );
   --shadow-glass: 0 20px 50px -28px oklch(0.35 0.04 65 / 32%);
   --shadow-glow: 0 0 60px -18px color-mix(in oklab, var(--peach) 70%, transparent);
 
@@ -171,6 +177,36 @@
 @utility cta {
   background-image: var(--gradient-cta);
   color: var(--primary-foreground);
+}
+
+/* Warm gradient face for the back of onboarding flashcards. */
+@utility gradient-flash {
+  background-image: var(--gradient-flash);
+}
+
+/* Tap-to-flip onboarding flashcards. */
+.flashcard {
+  perspective: 1600px;
+}
+.flashcard-inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.flashcard[data-flipped="true"] .flashcard-inner {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
 }
 
 @keyframes blob {
