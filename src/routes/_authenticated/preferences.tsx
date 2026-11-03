@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShoppingBag, Sparkles, Shirt, Plane } from "lucide-react";
 import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
+import { FlashCard } from "@/components/FlashCard";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useWardrobe";
 import { saveProfile } from "@/lib/wardrobe.api";
