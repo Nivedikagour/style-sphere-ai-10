@@ -140,7 +140,7 @@ function Preferences() {
         ) : (
           <section className="glass animate-rise rounded-3xl p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-2" aria-label="Your preferences">
-              {cards.map((card, index) => <span key={card.title} className="h-1.5 flex-1 rounded-full bg-primary" />)}
+              {cards.map((card, index) => <span key={card.eyebrow} className="h-1.5 flex-1 rounded-full bg-primary" />)}
               <span className="h-1.5 flex-1 rounded-full bg-primary" />
             </div>
             <h1 className="font-display text-2xl font-semibold">A little about you</h1>
