@@ -193,18 +193,33 @@ function ConsentScreen() {
         </section>
 
         <section className="glass rounded-3xl p-5">
-          <div className="flex items-start gap-3">
-            <span className="glass flex size-10 shrink-0 items-center justify-center rounded-2xl">
-              <MapPin className="size-5 text-primary" />
-            </span>
-            <div className="min-w-0">
-              <h2 className="font-display text-base font-semibold">Location access</h2>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Used only to match today's weather and local occasions to your outfit picks. You can
-                skip this and still use everything else.
-              </p>
-            </div>
-          </div>
+          <FlashCard
+            className="h-60"
+            front={
+              <>
+                <span className="glass flex size-11 shrink-0 items-center justify-center rounded-2xl">
+                  <MapPin className="size-5 text-primary" />
+                </span>
+                <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                  Location access
+                </p>
+                <h2 className="mt-2 font-display text-xl font-semibold leading-snug">
+                  Want outfits that match today's weather?
+                </h2>
+                <p className="mt-auto pt-4 text-xs text-muted-foreground/70">Tap the card to see why we ask</p>
+              </>
+            }
+            back={
+              <>
+                <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-foreground/60">Optional, always</p>
+                <p className="mt-3 text-xs leading-relaxed text-foreground">
+                  Your location is used only to match today's weather and local occasions to your outfit
+                  picks. Skip it and everything else still works — you can turn it on later.
+                </p>
+                <p className="mt-auto pt-3 text-xs text-foreground/50">Tap again to flip back</p>
+              </>
+            }
+          />
 
           <button
             type="button"
