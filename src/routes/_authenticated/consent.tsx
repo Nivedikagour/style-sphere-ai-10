@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
+import { FlashCard } from "@/components/FlashCard";
 import { useAuth } from "@/hooks/useAuth";
 import { saveConsent, getConsent, requestLocation, type ConsentRecord } from "@/lib/consent";
 
@@ -133,32 +134,41 @@ function ConsentScreen() {
         </div>
 
         <section className="glass rounded-3xl p-5">
-          <div className="flex items-start gap-3">
-            <span className="glass flex size-10 shrink-0 items-center justify-center rounded-2xl">
-              <ShieldCheck className="size-5 text-primary" />
-            </span>
-            <div className="min-w-0">
-              <h2 className="font-display text-base font-semibold">Privacy consent</h2>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                Your clothing photos, measurements and avatar scan stay private to your account.
-                Profile details and clothing names are shared with our AI service for style
-                suggestions; photos and scans are not sent for styling. You can delete your data anytime.
-              </p>
-            </div>
-          </div>
-
-          <ul className="mt-4 space-y-2 text-xs text-muted-foreground">
-            {[
-              "Photos and scans stay in your private account storage",
-              "Selected profile details and clothing names are sent to AI for styling suggestions",
-              "Delete your account and everything goes with it",
-            ].map((t) => (
-              <li key={t} className="flex items-start gap-2">
-                <Check className="mt-0.5 size-3.5 shrink-0 text-primary" />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
+          <FlashCard
+            className="h-64"
+            front={
+              <>
+                <span className="glass flex size-11 shrink-0 items-center justify-center rounded-2xl">
+                  <ShieldCheck className="size-5 text-primary" />
+                </span>
+                <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                  Privacy consent
+                </p>
+                <h2 className="mt-2 font-display text-xl font-semibold leading-snug">
+                  Who can see your photos and measurements?
+                </h2>
+                <p className="mt-auto pt-4 text-xs text-muted-foreground/70">Tap the card to find out</p>
+              </>
+            }
+            back={
+              <>
+                <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-foreground/60">Only you</p>
+                <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-foreground">
+                  {[
+                    "Photos and scans stay in your private account storage",
+                    "Profile details and clothing names go to AI for styling",
+                    "Delete your account and everything goes with it",
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-2">
+                      <Check className="mt-0.5 size-3.5 shrink-0" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-auto pt-3 text-xs text-foreground/50">Tap again to flip back</p>
+              </>
+            }
+          />
 
           <div className="mt-4 flex items-center gap-3 rounded-2xl border border-glass-border bg-glass p-3">
             <Lock className="size-4 shrink-0 text-primary" />
