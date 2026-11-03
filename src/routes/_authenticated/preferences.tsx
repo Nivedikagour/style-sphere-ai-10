@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, ShoppingBag, Sparkles, Shirt, Plane } from "lucide-react";
 import { toast } from "sonner";
 import { Aurora } from "@/components/Aurora";
+import { FlashCard } from "@/components/FlashCard";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useWardrobe";
 import { saveProfile } from "@/lib/wardrobe.api";
@@ -22,9 +23,24 @@ export const Route = createFileRoute("/_authenticated/preferences")({
 });
 
 const cards = [
-  { icon: Shirt, title: "Your closet, digitally", copy: "Keep the pieces you own organized and easy to find." },
-  { icon: Sparkles, title: "A look that feels like you", copy: "Try combinations on your avatar and save the ones you love." },
-  { icon: Plane, title: "Ready for what’s next", copy: "Plan outfits around the weather, your plans, and your own wardrobe." },
+  {
+    icon: Shirt,
+    eyebrow: "Your closet, digitally",
+    question: "Where do all your clothes live?",
+    answer: "Right here — every piece you own, organized, searchable, and ready whenever you are.",
+  },
+  {
+    icon: Sparkles,
+    eyebrow: "A look that feels like you",
+    question: "Can you try outfits without wearing them?",
+    answer: "Yes — style them on your 3D avatar and save the looks you love for later.",
+  },
+  {
+    icon: Plane,
+    eyebrow: "Ready for what's next",
+    question: "What about trips and busy mornings?",
+    answer: "Outfits planned around the weather, your plans, and your own wardrobe.",
+  },
 ];
 const shops = ["Zara", "H&M", "Uniqlo", "ASOS", "Nike", "Adidas", "Mango", "Other"];
 
@@ -91,15 +107,32 @@ function Preferences() {
           <span className="font-display text-lg font-semibold">NIVIROBE</span>
         </div>
         {intro ? (
-          <section className="glass animate-rise rounded-3xl p-7 sm:p-9" aria-live="polite">
-            <div className="mb-7 flex items-center gap-2" aria-label={`Step ${step + 1} of ${cards.length + 1}`}>
-              {cards.map((card, index) => <span key={card.title} className={`h-1.5 flex-1 rounded-full ${index <= step ? "bg-primary" : "bg-border"}`} />)}
+          <section className="glass animate-rise rounded-3xl p-6 sm:p-8" aria-live="polite">
+            <div className="mb-6 flex items-center gap-2" aria-label={`Step ${step + 1} of ${cards.length + 1}`}>
+              {cards.map((card, index) => <span key={card.eyebrow} className={`h-1.5 flex-1 rounded-full ${index <= step ? "bg-primary" : "bg-border"}`} />)}
               <span className="h-1.5 flex-1 rounded-full bg-border" />
             </div>
-            <span className="glass flex size-12 items-center justify-center rounded-2xl"><Icon className="size-5 text-primary" /></span>
-            <h1 className="mt-6 font-display text-2xl font-semibold">{intro.title}</h1>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{intro.copy}</p>
-            <div className="mt-9 flex items-center justify-between">
+            <FlashCard
+              className="h-72"
+              front={
+                <>
+                  <span className="glass flex size-12 shrink-0 items-center justify-center rounded-2xl">
+                    <Icon className="size-5 text-primary" />
+                  </span>
+                  <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">{intro.eyebrow}</p>
+                  <h1 className="mt-3 font-display text-2xl font-semibold leading-snug">{intro.question}</h1>
+                  <p className="mt-auto pt-4 text-xs text-muted-foreground/70">Tap the card to see how</p>
+                </>
+              }
+              back={
+                <>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-foreground/60">{intro.eyebrow}</p>
+                  <p className="mt-5 font-display text-xl leading-relaxed text-foreground">{intro.answer}</p>
+                  <p className="mt-auto pt-4 text-xs text-foreground/50">Tap again to flip back</p>
+                </>
+              }
+            />
+            <div className="mt-6 flex items-center justify-between">
               <button type="button" onClick={() => setStep((current) => Math.max(0, current - 1))} disabled={step === 0} aria-label="Previous" className="flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground disabled:opacity-30"><ArrowLeft className="size-4" /></button>
               <button type="button" onClick={() => setStep((current) => current + 1)} className="cta inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold">Next <ArrowRight className="size-4" /></button>
             </div>
@@ -107,7 +140,7 @@ function Preferences() {
         ) : (
           <section className="glass animate-rise rounded-3xl p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-2" aria-label="Your preferences">
-              {cards.map((card, index) => <span key={card.title} className="h-1.5 flex-1 rounded-full bg-primary" />)}
+              {cards.map((card, index) => <span key={card.eyebrow} className="h-1.5 flex-1 rounded-full bg-primary" />)}
               <span className="h-1.5 flex-1 rounded-full bg-primary" />
             </div>
             <h1 className="font-display text-2xl font-semibold">A little about you</h1>
