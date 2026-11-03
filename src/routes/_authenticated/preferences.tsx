@@ -22,9 +22,24 @@ export const Route = createFileRoute("/_authenticated/preferences")({
 });
 
 const cards = [
-  { icon: Shirt, title: "Your closet, digitally", copy: "Keep the pieces you own organized and easy to find." },
-  { icon: Sparkles, title: "A look that feels like you", copy: "Try combinations on your avatar and save the ones you love." },
-  { icon: Plane, title: "Ready for what’s next", copy: "Plan outfits around the weather, your plans, and your own wardrobe." },
+  {
+    icon: Shirt,
+    eyebrow: "Your closet, digitally",
+    question: "Where do all your clothes live?",
+    answer: "Right here — every piece you own, organized, searchable, and ready whenever you are.",
+  },
+  {
+    icon: Sparkles,
+    eyebrow: "A look that feels like you",
+    question: "Can you try outfits without wearing them?",
+    answer: "Yes — style them on your 3D avatar and save the looks you love for later.",
+  },
+  {
+    icon: Plane,
+    eyebrow: "Ready for what's next",
+    question: "What about trips and busy mornings?",
+    answer: "Outfits planned around the weather, your plans, and your own wardrobe.",
+  },
 ];
 const shops = ["Zara", "H&M", "Uniqlo", "ASOS", "Nike", "Adidas", "Mango", "Other"];
 
