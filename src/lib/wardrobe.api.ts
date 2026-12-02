@@ -153,7 +153,7 @@ export async function deleteClosetShare(id: string) {
 }
 
 export async function createOutfitBackup(userId: string, outfits: OutfitRow[]) {
-  const snapshot = JSON.parse(JSON.stringify(outfits)) as Json;
+  const snapshot = JSON.parse(JSON.stringify(outfits)) as Exclude<Json, null>;
   const { data, error } = await supabase
     .from("outfit_backups")
     .insert({ user_id: userId, outfit_count: outfits.length, snapshot })
