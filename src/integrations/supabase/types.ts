@@ -22,6 +22,7 @@ export type Database = {
           owner_id: string
           owner_label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -43,21 +44,22 @@ export type Database = {
           created_at: string
           id: string
           outfit_count: number
-          snapshot: Json
+          snapshot: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           outfit_count?: number
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
           outfit_count?: number
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -76,6 +78,7 @@ export type Database = {
           why: string | null
           worn_on: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -137,6 +140,7 @@ export type Database = {
           waist_cm: number | null
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           age?: number | null
           avatar_mode?: string | null
@@ -224,6 +228,7 @@ export type Database = {
           user_id: string
           worn: number
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           category?: string
